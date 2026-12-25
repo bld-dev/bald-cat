@@ -105,7 +105,7 @@
     /* ---------- schede ----------
        "indietro" porta alla scheda prima; dalla prima scheda compare l'avviso di chiusura di js/base.js.
        Su Android ogni cambio di scheda aggiunge un CloseWatcher (riceve il tasto indietro), altrove una voce nella cronologia */
-    var AVVIO = Date.now(), scheda = 'modifica', strada = [], android = /Android/i.test(navigator.userAgent) && !!w.CloseWatcher;
+    var AVVIO = Date.now(), scheda = 'modifica', strada = [], guardie = [], esce = false, android = /Android/i.test(navigator.userAgent) && !!w.CloseWatcher;
     function parte(k) { return { registra: w.CatRecorder, mixer: w.CatMix, modifica: { entra: function () { misure(); tutto(); }, esci: pausa }, setup: { entra: setup, esci: function () {} } }[k]; }
     function cambia(k) {
         var a = $('s-' + scheda), z = $('s-' + k), calmo = w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160;
@@ -114,19 +114,25 @@
         x.onfinish = function () { x.cancel(); d.querySelectorAll('.sch').forEach(function (s) { s.hidden = s !== $('s-' + scheda); }); b.dataset.scheda = scheda; w.scrollTo(0, 0); if (k === scheda) { z.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calmo }); parte(k).entra(); } };
     }
     function segna() { d.querySelectorAll('.barra button').forEach(function (e) { if (e.dataset.v === scheda) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); }); if (scheda === 'setup') $('vSetup').setAttribute('aria-current', 'page'); else $('vSetup').removeAttribute('aria-current'); }
-    function indietro() { var k = strada.pop(); if (k && k !== scheda) cambia(k); }
+    function indietro() { esce = false; var k = strada.pop(); if (k && k !== scheda) cambia(k); }
     Cat.scheda = function (k) {
         if (k === scheda) return;
         if (w.CatRecorder.registra()) { Cat.avviso('Prima ferma la registrazione.'); return; }
         strada.push(scheda);
-        if (android) { try { var c = new w.CloseWatcher(); c.onclose = function () { if (w.CatRecorder.registra()) { strada.pop(); Cat.avviso('Prima ferma la registrazione.'); return; } indietro(); }; } catch (e) {} }
+        if (android) { try { var c = new w.CloseWatcher(); c.onclose = function () { guardie.pop(); if (w.CatRecorder.registra()) { strada.pop(); Cat.avviso('Prima ferma la registrazione.'); return; } indietro(); }; guardie.push(c); } catch (e) {} }
         else history.pushState({ chiudi: 1, cat: strada.length, id: AVVIO }, '');
         cambia(k);
     };
     if (!android) w.addEventListener('popstate', function (e) { var n = e.state && e.state.cat || 0; if (n && e.state.id !== AVVIO) { history.go(-n); return; }      /* voci di prima del cambio di lingua: si saltano */
         while (strada.length > n) indietro(); });
     d.querySelectorAll('.barra button').forEach(function (e) { e.addEventListener('click', function () { Cat.scheda(e.dataset.v); }); });
-    $('vSetup').addEventListener('click', function () { Cat.scheda('setup'); });
+    /* rotella: apre il Setup; toccata di nuovo lo chiude e torna alla scheda di prima, come "indietro" */
+    $('vSetup').addEventListener('click', function () {
+        if (scheda !== 'setup') { Cat.scheda('setup'); return; }
+        if (esce) return;
+        esce = true;
+        if (!android) history.back(); else if (guardie.length) guardie[guardie.length - 1].close(); else indietro();
+    });
     /* presentazione e manuale: si aspetta che il lavoro sia in memoria; al ritorno si riapre il Setup, come dopo il cambio di lingua. Se la pagina viene ripresa com'era, il segno non serve */
     $('tutorial').addEventListener('click', async function () { try { sessionStorage.setItem('baldcat/setup', '1'); await Cat.salva(); await Cat.attesa(); } catch (e) {} App.vai('manualecat.html'); });
     w.addEventListener('pageshow', function (e) { if (e.persisted) try { sessionStorage.removeItem('baldcat/setup'); } catch (er) {} });

@@ -17,7 +17,7 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald cat',
-    versione: '1.00.009',
+    versione: '1.00.010',
 
     presentazione: {
         titolo: [`Registra, taglia, mixa`, `Record, cut, mix`],
@@ -45,7 +45,7 @@ window.MANUALE = {
                     [`Tocca <b>Tieni</b>.`, `Tap <b>Trim</b>.`],
                     [`Tocca <b>Salva</b>, scegli il formato e salva la copia.`, `Tap <b>Save</b>, choose the format and save the copy.`]
                 ] },
-                { nome: [`Le schede`, `The tabs`], testo: [`Registra, Modifica e Mixer si aprono dalla barra, in basso in verticale e a sinistra in orizzontale. Il Setup si apre dalla rotella delle impostazioni.`, `Record, Edit and Mixer open from the bar, at the bottom in portrait and on the left in landscape. Setup opens from the settings gear.`] },
+                { nome: [`Le schede`, `The tabs`], testo: [`Registra, Modifica e Mixer si aprono dalla barra, in basso in verticale e a sinistra in orizzontale. Il Setup si apre dalla rotella delle impostazioni; toccandola di nuovo si chiude.`, `Record, Edit and Mixer open from the bar, at the bottom in portrait and on the left in landscape. Setup opens from the settings gear; tap it again to close.`] },
                 { nome: [`Il lavoro resta`, `Your work stays`], testo: [`Il file aperto, le tracce del Mixer, l'ultima registrazione e i passi da annullare si ritrovano anche dopo aver chiuso l'app. Per averli come file sul telefono, però, bisogna salvarli.`, `The open file, the Mixer tracks, the last recording and the undo steps are still there after closing the app. To have them as files on the phone, though, you need to save them.`] },
                 { nome: [`Indietro`, `Back`], testo: [`Porta alla scheda di prima. All'ultimo passo chiede conferma prima di chiudere.`, `Takes you to the previous tab. At the last step it asks before closing.`] }
             ]
