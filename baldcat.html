@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f151c">
+<title>bald cat</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/base.css?v=1.00.009">
+<link rel="stylesheet" href="css/baldcat.css?v=1.00.009">
+<script src="js/config.js?v=1.00.009"></script>
+<script src="js/base.js?v=1.00.009"></script>
+</head>
+<body data-scheda="modifica">
+
+<!-- baldcat.html - bald cat: schede Registra, Modifica, Mixer e Setup. Stanno in una pagina sola (non una pagina per scheda come bald tuna)
+     perche' il file aperto deve restare in memoria passando da una all'altra. Script: js/catcore.js (audio e memoria), catplayer.js (ascolto),
+     catfx.js e catenc.js (effetti e formati, nel Worker catworker.js), baldcat.js (schede, Modifica, Setup), catrec.js (Registra), catmix.js (Mixer).
+     Comuni a tutte le pagine: css/base.css e js/base.js (dissolvenze, avviso di chiusura, installazione), js/config.js (nome e versione). -->
+<div class="topbar">
+<header class="box head">
+    <span class="logo"><span class="logo-1">bald</span><span class="logo-2">cat</span></span>
+    <button type="button" class="tondino" id="vSetup" aria-label="Setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.38 4.98 L10.50 2.52 L13.50 2.52 L13.62 4.98 L15.82 5.89 L17.64 4.23 L19.77 6.36 L18.11 8.18 L19.02 10.38 L21.48 10.50 L21.48 13.50 L19.02 13.62 L18.11 15.82 L19.77 17.64 L17.64 19.77 L15.82 18.11 L13.62 19.02 L13.50 21.48 L10.50 21.48 L10.38 19.02 L8.18 18.11 L6.36 19.77 L4.23 17.64 L5.89 15.82 L4.98 13.62 L2.52 13.50 L2.52 10.50 L4.98 10.38 L5.89 8.18 L4.23 6.36 L6.36 4.23 L8.18 5.89 Z"/></svg></button>
+</header>
+</div>
+
+<!-- ---------- Registra ---------- -->
+<main class="sch" id="s-registra" hidden>
+    <div class="giro"><svg class="ruota" viewBox="6 6 308 308" aria-hidden="true"><circle cx="160" cy="160" r="152" class="r-bordo"/><g id="tacche"></g></svg>
+        <button type="button" class="rec" id="rec" aria-label="Registra"><i></i><b id="rTempo">0:00</b><span id="rStato">REGISTRA</span></button></div>
+    <div class="box nota" id="mErr" hidden><p id="mTesto" role="alert"></p><button type="button" class="btn largo" id="mRiprova">Riprova</button></div>
+    <div class="quattro" id="rFatta" hidden>
+        <button type="button" class="btn ic" id="rAscolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pieno-i i-p" d="M7 4.500 L19 12 L7 19.500 Z"/><path class="pieno-i i-s" d="M7 5 h3.500 v14 H7 Z M13.500 5 H17 v14 h-3.500 Z"/></svg><span>Ascolta</span></button>
+        <button type="button" class="btn ic" id="rModifica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 h2 M8 7 v10 M12 4 v16 M16 8 v8 M19 12 h2"/></svg>Modifica</button>
+        <button type="button" class="btn ic" id="rMixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 v5 M6 13 v7 M12 4 v9 M12 17 v3 M18 4 v3 M18 11 v9"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="18" cy="9" r="2"/></svg>Mixer</button>
+        <button type="button" class="btn ic" id="rScarta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7 h14 M9.500 7 V4.500 h5 V7 M7 7 l.8 12.500 h8.400 L17 7"/></svg>Scarta</button>
+    </div>
+    <div class="rec-mic">
+        <div class="mic"><button type="button" class="aiuto" id="micAiuto" aria-label="Spiegazione sui microfoni" aria-expanded="false" aria-controls="micFumetto">?</button>
+            <label class="menu" id="micMenu"><span class="menu-nome" id="micNome">Microfono</span><svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 l6 6 6-6"/></svg><select id="micSel" aria-label="Microfono"></select></label>
+            <div class="fumetto" id="micFumetto" role="note" hidden>Molti dispositivi dispongono di più microfoni, generalmente microfono vivavoce e microfono chiamate.</div></div>
+        <div class="qual q-x" id="qual" role="status">Microfono spento</div>
+    </div>
+    <div class="guad"><label for="guad">Guadagno</label><button type="button" id="guadV" aria-label="Riporta il guadagno a zero">0 dB</button>
+        <div class="vu" aria-hidden="true"><i id="vu"></i><b id="vuP"></b></div>
+        <input type="range" id="guad" class="fader" min="-50" max="20" step="1" value="0"><div class="tacchette" aria-hidden="true"><span>−50</span><span>−40</span><span>−30</span><span>−20</span><span>−10</span><span>0</span><span>+10</span><span>+20</span></div></div>
+</main>
+
+<!-- ---------- Modifica ---------- -->
+<main class="sch" id="s-modifica">
+    <div class="alto">
+        <button type="button" class="levetta" id="apri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500 V6 h6 l2 2.500 h9 v10 Z"/></svg>Apri</button>
+        <div class="info"><b id="dNome"></b><span id="dInfo"></span></div>
+        <button type="button" class="levetta" id="salva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 v11 M7.500 11 l4.500 4.500 4.500-4.500 M4.500 19.500 h15"/></svg>Salva</button>
+    </div>
+    <div class="onda" id="onda"><canvas id="cv" role="img" aria-label="Forma d'onda"></canvas>
+        <div class="vuoto" id="vuoto" hidden><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 20 h4 M12 14 v12 M19 8 v24 M26 3 v34 M33 11 v18 M40 5 v30 M47 13 v14 M54 17 v6 M59 20 h3"/></svg><p>Nessun file aperto</p><button type="button" class="btn pieno" id="apri2">Apri un file audio</button></div></div>
+    <canvas class="mini" id="cvm" aria-hidden="true"></canvas>
+    <div class="tempi"><button type="button" id="tA"><small>Inizio</small><b></b></button><button type="button" id="tZ"><small>Fine</small><b></b></button><button type="button" id="tD"><small>Selezione</small><b></b></button></div>
+    <div class="trasp">
+        <button type="button" class="btn" id="zInizio" aria-label="Vai all'inizio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 v14"/><path class="pieno-i" d="M18 5 L8.500 12 L18 19 Z"/></svg></button>
+        <button type="button" class="btn" id="zMeno" aria-label="Rimpicciolisci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 L21 21 M7.500 10.500 h6"/></svg></button>
+        <button type="button" class="btn pieno" id="play" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pieno-i i-p" d="M7 4.500 L19 12 L7 19.500 Z"/><path class="pieno-i i-s" d="M7 5 h3.500 v14 H7 Z M13.500 5 H17 v14 h-3.500 Z"/></svg></button>
+        <button type="button" class="btn" id="zPiu" aria-label="Ingrandisci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 L21 21 M7.500 10.500 h6 M10.500 7.500 v6"/></svg></button>
+        <button type="button" class="btn" id="giro" aria-label="Ripeti l'ascolto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 V9.500 a3 3 0 0 1 3-3 h12 M16 3.500 l3 3 -3 3 M20 13 v1.500 a3 3 0 0 1-3 3 H5 M8 20.500 l-3-3 3-3"/></svg></button>
+    </div>
+    <div class="quattro" id="ferri">
+        <button type="button" class="btn ic" data-f="taglia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="17.500" r="2.800"/><circle cx="17.500" cy="17.500" r="2.800"/><path d="M8.300 15.300 L16.500 3.500 M15.700 15.300 L7.500 3.500"/></svg>Taglia</button>
+        <button type="button" class="btn ic" data-f="tieni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.500 V17 h14.500 M2.500 7 H17 v14.500"/></svg>Tieni</button>
+        <button type="button" class="btn ic" data-f="copia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12.500" height="12.500" rx="2"/><path d="M16 8 V5.500 a2 2 0 0 0-2-2 H5.500 a2 2 0 0 0-2 2 V14 a2 2 0 0 0 2 2 H8"/></svg>Copia</button>
+        <button type="button" class="btn ic" data-f="incolla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 H5.500 v15.500 h13 V5 h-3"/><rect x="8.500" y="3" width="7" height="4" rx="1"/><path d="M12 10.500 v6 M9.500 14 l2.500 2.500 2.500-2.500"/></svg>Incolla</button>
+        <button type="button" class="btn ic" data-f="silenzio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500 v5 h3.500 L12 18.500 v-13 L7.500 9.500 Z M16 9.500 l5 5 M21 9.500 l-5 5"/></svg>Silenzio</button>
+        <button type="button" class="btn ic" data-f="entra"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pieno-i" d="M3 18.500 L21 6 V18.500 Z"/></svg>Fade in</button>
+        <button type="button" class="btn ic" data-f="esce"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pieno-i" d="M21 18.500 L3 6 V18.500 Z"/></svg>Fade out</button>
+        <button type="button" class="btn ic" data-f="somma"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="7" width="8" height="10" rx="1.500"/><path d="M14 12 h7.500 M17.750 8.250 v7.500"/></svg>Somma</button>
+        <button type="button" class="btn ic pieno" data-f="effetti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L15 9 M13 7 l4 4 M18 2.500 v4 M16 4.500 h4 M20.500 11 v3 M19 12.500 h3 M8.500 3.500 v3 M7 5 h3"/></svg>Effetti</button>
+        <button type="button" class="btn ic" data-f="annulla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.500 L3.500 9 L8 13.500 M4 9 h10.500 a5.500 5.500 0 0 1 0 11 H9"/></svg>Annulla</button>
+        <button type="button" class="btn ic" data-f="ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4.500 L20.500 9 L16 13.500 M20 9 H9.500 a5.500 5.500 0 0 0 0 11 H15"/></svg>Ripeti</button>
+        <button type="button" class="btn ic" data-f="mixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 v5 M6 13 v7 M12 4 v9 M12 17 v3 M18 4 v3 M18 11 v9"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="18" cy="9" r="2"/></svg><span>Invia al Mixer</span></button>
+    </div>
+</main>
+
+<!-- ---------- Mixer ---------- -->
+<main class="sch" id="s-mixer" hidden>
+    <div class="vuoto" id="mxVuoto"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 10 h4 M12 6 v8 M19 3 v14 M26 7 v6 M33 10 h28 M3 30 h18 M27 26 v8 M34 23 v14 M41 25 v10 M48 22 v16 M55 27 v6 M60 30 h2"/></svg><p>Nessuna traccia</p>
+        <button type="button" class="btn pieno" data-mx="file">Aggiungi file audio</button><button type="button" class="btn" data-mx="doc">Aggiungi il file di Modifica</button></div>
+    <div class="tracce" id="tracce"></div>
+    <div class="mx-sotto" id="mxSotto" hidden>
+        <div class="mx-tempo" id="mxTempo"></div>
+        <div class="mx-play"><button type="button" class="btn" id="mxInizio" aria-label="Vai all'inizio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 v14"/><path class="pieno-i" d="M18 5 L8.500 12 L18 19 Z"/></svg></button><button type="button" class="btn pieno" id="mxPlay" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pieno-i i-p" d="M7 4.500 L19 12 L7 19.500 Z"/><path class="pieno-i i-s" d="M7 5 h3.500 v14 H7 Z M13.500 5 H17 v14 h-3.500 Z"/></svg></button></div>
+        <div class="due"><button type="button" class="btn" data-mx="file">+ File audio</button><button type="button" class="btn" data-mx="doc">+ Da Modifica</button><button type="button" class="btn" id="mxModifica">Mix in Modifica</button><button type="button" class="btn pieno" id="mxSalva">Salva il mix</button></div>
+    </div>
+</main>
+
+<!-- ---------- Setup ---------- -->
+<main class="sch" id="s-setup" hidden>
+    <div class="box"><div class="section-title">Lingua</div><div class="due" id="lingua"><button type="button" class="btn" data-l="en" lang="en">English</button><button type="button" class="btn" data-l="it" lang="it">Italiano</button></div></div>
+    <div class="box"><button type="button" class="btn largo" id="tutorial">Tutorial</button></div>
+    <div class="box"><div class="section-title">Memoria</div><p class="testo" id="memo"></p><button type="button" class="btn largo" id="svuota">Svuota la memoria</button></div>
+    <div class="box" id="installa" hidden><div class="section-title">Installa bald cat</div><button type="button" class="btn largo" id="bInstalla">Installa</button><div class="status" id="stInstalla"></div></div>
+    <div class="box"><div class="section-title">Formati</div><p class="testo" id="forma"></p></div>
+    <div class="box"><div class="section-title">Versione e crediti</div>
+        <p class="testo"><b>bald cat</b> <span data-versione></span><br>Coccolato da <b>baldofabioscotti</b></p>
+        <p class="testo"><b>MP3</b>: lamejs, dal progetto LAME (licenza LGPL)</p></div>
+</main>
+
+<nav class="barra">
+    <button type="button" data-v="registra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500 a6.500 6.500 0 0 0 13 0 M12 18 v3"/></svg>Registra</button>
+    <button type="button" data-v="modifica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 h1 M7 8 v8 M10.500 4 v16 M14 9 v6 M17.500 6 v12 M21 12 h0"/></svg>Modifica</button>
+    <button type="button" data-v="mixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 v5 M6 13 v7 M12 4 v9 M12 17 v3 M18 4 v3 M18 11 v9"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="18" cy="9" r="2"/></svg>Mixer</button>
+</nav>
+
+<dialog class="scelta" id="dlg"></dialog>
+<dialog class="scelta" id="attendi"><div class="scelta-in"><div class="section-title" id="atTit"></div><div class="prog"><i id="atBar"></i></div><button type="button" class="btn largo" id="atVia">Annulla</button></div></dialog>
+<div class="avviso" id="avviso" role="status" hidden></div>
+<input type="file" id="file" hidden accept="audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.aif,.aiff,.aifc,.webm,.mka,.amr,.3gp">
+
+<script src="js/catfx.js?v=1.00.009"></script>
+<script src="js/catcore.js?v=1.00.009"></script>
+<script src="js/catplayer.js?v=1.00.009"></script>
+<script src="js/baldcat.js?v=1.00.009"></script>
+<script src="js/catrec.js?v=1.00.009"></script>
+<script src="js/catmix.js?v=1.00.009"></script>
+<script>Cat.inizia();</script>
+</body>
+</html>
