@@ -1,0 +1,78 @@
+/* sky.css - tema Sky di bald cat: colori del cielo, titolo a due colori, riquadri di vetro. Sempre scuro.
+   Si carica per ultimo e cambia solo l'aspetto; disposizione e misure restano negli altri fogli di stile. */
+
+/* ---------------- IMPOSTAZIONI ---------------- */
+:root {
+    --sky-alto: #15466c;                /* cielo in alto: uguale a theme-color delle pagine (barra del telefono) */
+    --sky-basso: #1b4c6e;               /* cielo a due terzi */
+    --sky-fondo: #123a57;               /* cielo in fondo */
+    --sky-nome: #8fd0ff;                /* seconda parte del titolo */
+    --sky-pieno: #c9e9ff;               /* pulsanti scelti o principali */
+    --sky-su: #0c2238;                  /* scritte sui pulsanti pieni */
+    --sky-barra: #1d5074;               /* barra delle schede e pannelli */
+    --sky-finestra: #1f5478;            /* finestre, menu e fumetti */
+    --sky-scuro: rgba(5, 20, 34, .4);   /* fondo di onde, livelli e campi */
+    /* colori comuni di css/base.css */
+    --g-accent: var(--sky-pieno); --g-page-bg: var(--sky-alto);
+    --g-box-bg: rgba(255, 255, 255, .09); --g-elev-bg: rgba(255, 255, 255, .13); --g-inactive-bg: rgba(5, 20, 34, .3);
+    --g-border-subtle: rgba(255, 255, 255, .17); --g-border-neutral: rgba(255, 255, 255, 0);
+    --g-text: #ffffff; --g-text-muted: #d5e8f6; --g-text-dim: rgba(255, 255, 255, .42); --g-shadow: none;
+}
+
+/* ================ PARTE TECNICA ================ */
+html { background: linear-gradient(180deg, var(--sky-alto) 64px, var(--sky-basso) 65%, var(--sky-fondo)) fixed; }
+html::before { background: linear-gradient(180deg, var(--sky-alto) 64px, var(--sky-basso) 65%, var(--sky-fondo)); }
+body { background: none; }
+
+/* titolo: "bald" bianco, il resto azzurro, senza riquadro ne' bagliore */
+.head.box { background: none; box-shadow: none; padding-left: 2px; padding-right: 2px; }
+.head .logo { gap: .2em; font: 800 1.95rem/1 var(--g-body-font); letter-spacing: -.03em; }
+.head .logo-2 { padding: 0; color: var(--sky-nome); background: none; border: 0; border-radius: 0; box-shadow: none; }
+.head .tondino { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--g-elev-bg); color: var(--g-text); }
+.head .tondino[aria-current] { background: var(--sky-pieno); color: var(--sky-su); }
+
+/* riquadri, pulsanti, campi */
+.box:not(.head) { border: 1px solid var(--g-border-subtle); border-radius: 26px; }
+.btn, .levetta { border: 1px solid transparent; border-radius: 16px; font-weight: 500; }
+.btn, .levetta { background: var(--g-elev-bg); }
+.btn.on, .btn.attivo, .btn.pieno, .btn[aria-pressed="true"], .levetta[aria-pressed="true"], .auto, .avviso {
+    background: var(--sky-pieno); color: var(--sky-su); border-color: transparent; font-weight: 600; box-shadow: none;
+}
+.btn.on small, .btn.attivo small, .btn.pieno small, .btn[aria-pressed="true"] small { color: inherit; }
+.btn.pieno:disabled { opacity: .5; }
+.menu { background: var(--g-elev-bg); border-radius: 16px; }
+.menu select option, .menu select optgroup { background: var(--sky-finestra); color: #fff; }
+.leva[aria-checked="true"] { background: var(--sky-pieno); } .leva[aria-checked="true"] i { background: var(--sky-alto); }
+.testo, .punti li, .comando p, .passi li, .voce p { color: var(--g-text-muted); }
+.passi i { color: var(--sky-su); }
+
+/* finestre e messaggi */
+.scelta, .chiudi-app, .avvia-app { background: var(--sky-finestra) !important; border: 1px solid var(--g-border-subtle) !important; border-radius: 26px !important; box-shadow: 0 18px 50px rgba(5, 20, 34, .5) !important; }
+.scelta::backdrop, .chiudi-app::backdrop, .avvia-app::backdrop { background: rgba(5, 20, 34, .6) !important; }
+.scelta .section-title { border-color: var(--g-border-subtle); }
+.chiudi-app button, .avvia-app button { border: 1px solid transparent !important; border-radius: 16px !important; }
+.chiudi-app button[value=si], .avvia-app button[value=si] { background: var(--sky-pieno) !important; color: var(--sky-su) !important; }
+.chiudi-ancora { background: var(--sky-pieno); color: var(--sky-su); border: 0; }
+
+/* barra delle schede */
+.barra { background: var(--sky-barra); } .barra a, .barra button { color: #a9c6da; }
+.barra a[aria-current], .barra button[aria-current] { color: var(--sky-pieno); font-weight: 600; }
+
+/* ---------------- bald cat ---------------- */
+.onda, .mini:not(.btn), .tr-o { background: var(--sky-scuro); border: 1px solid var(--g-border-subtle); }
+.onda { border-radius: 18px; } .mini:not(.btn) { border-radius: 12px; }
+.tempi button { background: var(--g-box-bg); border-radius: 16px; }
+.trasp .btn[aria-pressed="true"] { background: var(--sky-pieno); color: var(--sky-su); }
+.guad { border: 1px solid var(--g-border-subtle); border-radius: 18px; }
+.vu { background: var(--sky-scuro); } .vu::after { background: repeating-linear-gradient(90deg, transparent 0 6px, #2b5a7c 6px 8px); }
+.r-bordo { fill: rgba(255, 255, 255, .08); stroke: var(--g-border-subtle); } #tacche line { stroke: rgba(255, 255, 255, .25); } #tacche .on { filter: none; }
+.rec { background: #17486b; border-color: rgba(201, 233, 255, .6); } .rec.on { border-color: var(--ct-rosso); }
+.aiuto { border: 0; border-radius: 16px; background: var(--g-elev-bg); }
+.fumetto { background: var(--sky-finestra); border-color: var(--g-border-subtle); border-radius: 18px; } .aiuto[aria-expanded="true"]::after { background: var(--sky-finestra); border-color: var(--g-border-subtle); }
+.qual { border-radius: 16px; background: var(--sky-scuro); } .q-x { --q: #d5e8f6; }
+.tr { border-radius: 18px; } .mini.btn.on { color: var(--ct-giallo); background: rgba(255, 214, 10, .16); border-color: var(--ct-giallo); }
+.avviso { border-radius: 16px; }
+input[type="range"]:not(.fader)::-webkit-slider-runnable-track { background: rgba(255, 255, 255, .28); } input[type="range"]:not(.fader)::-moz-range-track { background: rgba(255, 255, 255, .28); }
+.guad input.fader[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, transparent calc(13px + (100% - 26px) * .7143 - 1px), var(--g-accent) calc(13px + (100% - 26px) * .7143 - 1px) calc(13px + (100% - 26px) * .7143 + 1px), transparent calc(13px + (100% - 26px) * .7143 + 1px)), rgba(5, 20, 34, .5); box-shadow: none; }
+.ora input, .campo input { border-radius: 16px; }
+.prog { border-color: var(--g-border-subtle); background: var(--sky-scuro); }

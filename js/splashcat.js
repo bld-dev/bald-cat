@@ -1,7 +1,7 @@
 /* splashcat.js - schermata iniziale di bald cat: dissolvenze e finta barra di caricamento. */
 (function (d) {
     'use strict';
-    var IMG = 'img/splashcat.jpg', DOPO = 'baldcat.html';
+    var IMG = 'img/splashcat.webp', DOPO = 'baldcat.html';
     var ENTRA = 1000, CARICA = 5000, ESCE = 1000;       /* millisecondi */
     var sp = d.getElementById('sp'), img = d.getElementById('img'), barra = d.getElementById('carica'), pieno = d.getElementById('pieno');
     function caso(a, b) { return a + Math.random() * (b - a); }

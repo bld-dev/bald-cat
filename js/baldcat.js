@@ -216,17 +216,17 @@
         /* righello */
         var per = (vz - va) / SR, pass = [.01, .02, .05, .1, .2, .5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find(function (p) { return per / p <= W / K / 62; }) || 1200;
         g.font = 11 * K + 'px ' + getComputedStyle(b).fontFamily; g.textAlign = 'center'; g.textBaseline = 'middle';
-        for (i = Math.ceil(va / SR / pass); i * pass * SR <= vz; i++) { var x = px(i * pass * SR), t = Cat.tempo(i * pass * SR); g.fillStyle = '#2c3a45'; g.fillRect(x, R, K, h); g.fillStyle = '#94a1ac'; if (x > 18 * K && x < W - 18 * K) g.fillText(pass >= 1 ? t.split(/[.,]/)[0] : t.slice(0, pass >= .1 ? -2 : -1), x, R / 2); }
+        for (i = Math.ceil(va / SR / pass); i * pass * SR <= vz; i++) { var x = px(i * pass * SR), t = Cat.tempo(i * pass * SR); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x, R, K, h); g.fillStyle = '#d5e8f6'; if (x > 18 * K && x < W - 18 * K) g.fillText(pass >= 1 ? t.split(/[.,]/)[0] : t.slice(0, pass >= .1 ? -2 : -1), x, R / 2); }
         g.save(); g.translate(0, R);
         if (haSel()) { g.fillStyle = 'rgba(135,206,250,.17)'; g.fillRect(px(A), 0, px(Z) - px(A), h); }
-        onda(g, s, va, vz, W, h, '#d9effe', '#6fb6e6', A, Z);
+        onda(g, s, va, vz, W, h, '#ffffff', '#9fd4f5', A, Z);
         g.fillStyle = 'rgba(148,161,172,.35)'; g.fillRect(0, h / 2, W, K);
-        if (haSel()) [A, Z].forEach(function (q, j) { var X = px(q); if (X < -20 * K || X > W + 20 * K) return; g.fillStyle = '#87cefa'; g.fillRect(X - K, 0, 2 * K, h); g.beginPath(); g.roundRect(X - 9 * K, j ? h - 34 * K : 0, 18 * K, 34 * K, 6 * K); g.fill(); g.fillStyle = '#0f151c'; g.fillRect(X - 3 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); g.fillRect(X + 1.500 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); });
+        if (haSel()) [A, Z].forEach(function (q, j) { var X = px(q); if (X < -20 * K || X > W + 20 * K) return; g.fillStyle = '#c9e9ff'; g.fillRect(X - K, 0, 2 * K, h); g.beginPath(); g.roundRect(X - 9 * K, j ? h - 34 * K : 0, 18 * K, 34 * K, 6 * K); g.fill(); g.fillStyle = '#0c2238'; g.fillRect(X - 3 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); g.fillRect(X + 1.500 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); });
         var c = test !== null ? test : sosta !== null ? sosta : haSel() ? null : cur; if (c !== null) { g.fillStyle = test === null && sosta === null ? '#ffd60a' : '#ffffff'; g.fillRect(px(c) - K, 0, 2 * K, h); }
         g.restore();
         /* tutto il file, con il tratto visibile */
-        var mw = cvm.width, mh = cvm.height; onda(m, s, 0, n(), mw, mh, '#d9effe', '#456b86', A, Z);
-        var a = va / n() * mw, z = Math.max(a + 4 * K, vz / n() * mw); m.fillStyle = 'rgba(135,206,250,.16)'; m.fillRect(a, 0, z - a, mh); m.strokeStyle = '#87cefa'; m.lineWidth = K * 1.500; m.strokeRect(a + K * .75, K * .75, z - a - K * 1.500, mh - K * 1.500);
+        var mw = cvm.width, mh = cvm.height; onda(m, s, 0, n(), mw, mh, '#ffffff', '#6fa3c4', A, Z);
+        var a = va / n() * mw, z = Math.max(a + 4 * K, vz / n() * mw); m.fillStyle = 'rgba(135,206,250,.16)'; m.fillRect(a, 0, z - a, mh); m.strokeStyle = '#c9e9ff'; m.lineWidth = K * 1.500; m.strokeRect(a + K * .75, K * .75, z - a - K * 1.500, mh - K * 1.500);
         if (c !== null) { m.fillStyle = '#fff'; m.fillRect(c / n() * mw, 0, K, mh); }
     }
     function scritte() {

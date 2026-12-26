@@ -2,7 +2,7 @@
    Traccia = suono (js/catcore.js) + { vol: 0-1.5, inizio: campioni, muto }. Si sposta trascinando la sua onda. */
 (function (w, d) {
     'use strict';
-    var $ = function (x) { return d.getElementById(x); }, SR = 48000, pos = 0, COL = ['#87cefa', '#2ee59d', '#ff9f43', '#c47dff', '#ffd60a', '#ff7a90'];
+    var $ = function (x) { return d.getElementById(x); }, SR = 48000, pos = 0, COL = ['#8fd0ff', '#2ee59d', '#ff9f43', '#c47dff', '#ffd60a', '#ff7a90'];
     function T() { return Cat.S.mix; }
     function fine() { return T().reduce(function (m, t) { return Math.max(m, t.inizio + t.n); }, 0); }
     function scala() { return Math.max(fine() * 1.08, 5 * SR); }
