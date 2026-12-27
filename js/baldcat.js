@@ -29,18 +29,18 @@
         'Cambia la nota senza cambiare la durata. Oltre qualche semitono si sentono dei difetti.': 'Changes the pitch without changing the length. Beyond a few semitones you will hear artifacts.', 'Suono originale': 'Original sound', 'Ottava sotto': 'Octave down', 'Ottava sopra': 'Octave up', 'Rende meglio su una nota alla volta.': 'Works best on one note at a time.',
         'Mantieni la nota': 'Keep the pitch', 'Inverti': 'Reverse', 'Fa sentire il suono al contrario.': 'Plays the sound backwards.', 'Su tutto il file. Per lavorare su una parte, prima selezionala.': 'On the whole file. To work on a part, select it first.', 'Ripristina': 'Reset', 'Altri effetti': 'Other effects',
         /* salvataggio e lavori */
-        'Nome': 'Name', 'Tutto': 'Everything', 'Salvataggio': 'Saving', 'Apertura del file': 'Opening the file', 'Creo il mix': 'Creating the mix', 'il telefono non sa leggere questo formato': 'the phone cannot read this format', 'tutte le tracce sono mute': 'all the tracks are muted',
+        'Nome': 'Name', 'Tutto': 'Everything', 'Salvataggio': 'Saving', 'Apertura del file': 'Opening the file', 'Creo il mix': 'Creating the mix', 'il dispositivo non sa leggere questo formato': 'the device cannot read this format', 'tutte le tracce sono mute': 'all the tracks are muted',
         'audio non trovato in memoria': 'audio not found in memory', 'errore nel calcolo': 'processing error', 'AIFF non leggibile': 'unreadable AIFF', 'file vuoto': 'empty file', 'MP3 non disponibile': 'MP3 not available',
         /* Mixer */
         'Nessuna traccia': 'No tracks', 'Aggiungi file audio': 'Add audio files', 'Aggiungi il file di Modifica': 'Add the file from Edit', '+ File audio': '+ Audio file', '+ Da Modifica': '+ From Edit', 'Mix in Modifica': 'Mix to Edit', 'Salva il mix': 'Save the mix', 'Muto': 'Mute', 'Togli la traccia': 'Remove the track', 'Togli': 'Remove', 'In Modifica non c\'è nessun file aperto.': 'There is no file open in Edit.',
         /* Setup */
         'Lingua': 'Language', 'Memoria': 'Storage', 'Svuota la memoria': 'Clear storage', 'Svuota': 'Clear', 'Installa bald cat': 'Install bald cat', 'Installa': 'Install', 'Formati': 'Formats', 'Versione e crediti': 'Version and credits', 'Coccolato da': 'Cuddled by', ': lamejs, dal progetto LAME (licenza LGPL)': ': lamejs, from the LAME project (LGPL license)',
-        'Vengono eliminati il file aperto, le tracce del Mixer, la registrazione e i passi da annullare. I file già salvati sul telefono non si toccano.': 'This deletes the open file, the Mixer tracks, the recording and the undo steps. Files already saved on the phone are not touched.',
-        'Spazio sul telefono esaurito: il lavoro resta aperto ma si perde chiudendo l\'app.': 'The phone is out of space: your work stays open but will be lost when you close the app.', 'Non riesco a conservare il lavoro: si perde chiudendo l\'app.': 'Your work cannot be stored: it will be lost when you close the app.',
+        'Vengono eliminati il file aperto, le tracce del Mixer, la registrazione e i passi da annullare. I file già salvati sul dispositivo non si toccano.': 'This deletes the open file, the Mixer tracks, the recording and the undo steps. Files already saved on the device are not touched.',
+        'Spazio sul dispositivo esaurito: il lavoro resta aperto ma si perde chiudendo l\'app.': 'The device is out of space: your work stays open but will be lost when you close the app.', 'Non riesco a conservare il lavoro: si perde chiudendo l\'app.': 'Your work cannot be stored: it will be lost when you close the app.',
         /* avviso di chiusura */
-        'Vuoi chiudere Bald Cat?': 'Close Bald Cat?', 'Chiudi': 'Close', 'Premi ancora Indietro per uscire': 'Press Back again to exit',
+        'Vuoi chiudere bald cat?': 'Close bald cat?', 'Chiudi': 'Close', 'Premi ancora Indietro per uscire': 'Press Back again to exit',
         /* installazione (js/base.js) */
-        'App Bald Cat già installata': 'Bald Cat app already installed', 'Installazione di Bald Cat avviata': 'Installing Bald Cat', 'Installazione annullata': 'Installation cancelled', 'Impossibile installare Bald Cat': 'Cannot install Bald Cat', 'service worker non registrato': 'service worker not registered',
+        'App bald cat già installata': 'bald cat app already installed', 'Installazione di bald cat avviata': 'Installing bald cat', 'Installazione annullata': 'Installation cancelled', 'Impossibile installare bald cat': 'Cannot install bald cat', 'service worker non registrato': 'service worker not registered',
         'la pagina non è aperta in HTTPS': 'the page is not open over HTTPS', 'il browser non supporta le app web': 'the browser does not support web apps', 'su iPhone usa Condividi → Aggiungi alla schermata Home': 'on iPhone use Share → Add to Home Screen',
         'il browser non ha proposto l\'installazione (app forse già installata, oppure browser non compatibile)': 'the browser did not offer installation (the app may already be installed, or the browser is not compatible)'
     };
@@ -49,14 +49,14 @@
         [/^(.+) non riuscito: ([\s\S]*)$/, function (m, a, b) { return t(a) + ' failed: ' + t(b); }], [/^Prova non riuscita: ([\s\S]*)$/, function (m, a) { return 'Preview failed: ' + t(a); }],
         [/^Non riesco a tornare a questo passo: ([\s\S]*)$/, function (m, a) { return 'Cannot go back to this step: ' + t(a); }],
         [/^Microfono (\d+)$/, 'Microphone $1'], [/^Il microfono non parte: /, 'The microphone does not start: '],
-        [/^"([\s\S]*)" dura (\S+)\. Oltre i 15 minuti il telefono può rallentare o esaurire la memoria\.$/, '"$1" is $2 long. Beyond 15 minutes the phone may slow down or run out of memory.'],
+        [/^"([\s\S]*)" dura (\S+)\. Oltre i 15 minuti il dispositivo può rallentare o esaurire la memoria\.$/, '"$1" is $2 long. Beyond 15 minutes the device may slow down or run out of memory.'],
         [/^Sulla selezione: /, 'On the selection: '], [/^Al punto /, 'At '], [/^Copiati (.*)\.$/, 'Copied $1.'], [/^Aggiunge silenzio al punto (\S+)\. Con una selezione, invece, la rende muta\.$/, 'Adds silence at $1. With a selection, it mutes the selection instead.'],
         [/^(\S+) · circa (\S+) MB( · 32 bit: solo per altri programmi audio)?$/, function (m, a, b, c) { return a + ' · about ' + b + ' MB' + (c ? ' · 32 bit: only for other audio software' : ''); }],
         [/^Salvato: /, 'Saved: '], [/^Volume abbassato di (\S+) dB per non distorcere\.$/, 'Volume lowered by $1 dB to avoid distortion.'], [/^Volume del mix abbassato di (\S+) dB per non distorcere\.$/, 'Mix volume lowered by $1 dB to avoid distortion.'],
         [/^da (\d\S*)$/, 'at $1'], [/^Punto di inizio di /, 'Start point of '], [/^Togli (?=.)/, 'Remove '], [/^Volume di /, 'Volume of '], [/^Vuoi togliere "([\s\S]*)" dal Mixer\?$/, 'Remove "$1" from the Mixer?'], [/^Inizio di /, 'Start of '], [/^(-?\d+) decibel$/, '$1 decibels'],
         [/^La memoria è vuota\./, 'Storage is empty.'], [/^File aperto, tracce del Mixer, registrazione e passi da annullare occupano (\S+) MB\./, 'The open file, Mixer tracks, recording and undo steps take up $1 MB.'],
-        [/ Restano anche chiudendo l'app\.$/, ' They are kept even when you close the app.'], [/ Il telefono non permette di conservarli: si perdono chiudendo l'app\.$/, ' The phone does not allow storing them: they are lost when you close the app.'],
-        [/^Su questo telefono si può salvare in ([^.]*)\./, 'This phone can save as $1.'], [/ Non disponibile: /, ' Not available: ']
+        [/ Restano anche chiudendo l'app\.$/, ' They are kept even when you close the app.'], [/ Il dispositivo non permette di conservarli: si perdono chiudendo l'app\.$/, ' The device does not allow storing them: they are lost when you close the app.'],
+        [/^Su questo dispositivo si può salvare in ([^.]*)\./, 'This device can save as $1.'], [/ Non disponibile: /, ' Not available: ']
     ];
     var L = 'it'; try { if (localStorage.getItem('baldcat/lingua') === 'en') L = 'en'; } catch (e) {}
     function t(s) {
@@ -186,8 +186,8 @@
         var l = Array.prototype.slice.call(this.files), f = dopoFile, out = []; if (!l.length || !f) return;
         for (var i = 0; i < l.length; i++) {
             var s = await Cat.durata(l[i]);
-            if (s > LUNGO && !(await Cat.chiedi('File lungo', '"' + l[i].name + '" dura ' + Cat.tempo(s * SR, false) + '. Oltre i 15 minuti il telefono può rallentare o esaurire la memoria.', 'Apri lo stesso'))) continue;
-            var x = await Cat.lavoro('Apertura del file', async function (avanza) { avanza(.3); try { return await Cat.apri(l[i]); } catch (e) { throw new Error(e.name === 'EncodingError' || /decode/i.test(e.message) ? 'il telefono non sa leggere questo formato' : e.message); } });
+            if (s > LUNGO && !(await Cat.chiedi('File lungo', '"' + l[i].name + '" dura ' + Cat.tempo(s * SR, false) + '. Oltre i 15 minuti il dispositivo può rallentare o esaurire la memoria.', 'Apri lo stesso'))) continue;
+            var x = await Cat.lavoro('Apertura del file', async function (avanza) { avanza(.3); try { return await Cat.apri(l[i]); } catch (e) { throw new Error(e.name === 'EncodingError' || /decode/i.test(e.message) ? 'il dispositivo non sa leggere questo formato' : e.message); } });
             if (x) out.push(x);
         }
         if (out.length) f(out);
@@ -441,16 +441,16 @@
 
     /* ---------- Setup ---------- */
     async function setup() {
-        var mb = Cat.inMemoria() / 1048576; $('memo').textContent = (mb < .1 ? 'La memoria è vuota.' : 'File aperto, tracce del Mixer, registrazione e passi da annullare occupano ' + Math.round(mb * 10) / 10 + ' MB.') + (mb < .1 && Cat.suDisco() ? '' : Cat.suDisco() ? ' Restano anche chiudendo l\'app.' : ' Il telefono non permette di conservarli: si perdono chiudendo l\'app.');
+        var mb = Cat.inMemoria() / 1048576; $('memo').textContent = (mb < .1 ? 'La memoria è vuota.' : 'File aperto, tracce del Mixer, registrazione e passi da annullare occupano ' + Math.round(mb * 10) / 10 + ' MB.') + (mb < .1 && Cat.suDisco() ? '' : Cat.suDisco() ? ' Restano anche chiudendo l\'app.' : ' Il dispositivo non permette di conservarli: si perdono chiudendo l\'app.');
         $('memo').textContent = $('memo').textContent.replace(/(\d)\.(\d)/, '$1' + Cat.sep + '$2'); $('svuota').disabled = mb < .1; $('installa').hidden = App.installata();
         if (!puo) try { puo = await Cat.formati(); } catch (e) {}
-        if (puo) { var no = FORM.filter(function (f) { return !puo[f[0]]; }).map(function (f) { return f[1]; }); $('forma').textContent = 'Su questo telefono si può salvare in ' + FORM.filter(function (f) { return puo[f[0]]; }).map(function (f) { return f[1]; }).join(', ') + '.' + (no.length ? ' Non disponibile: ' + no.join(', ') + '.' : ''); }
+        if (puo) { var no = FORM.filter(function (f) { return !puo[f[0]]; }).map(function (f) { return f[1]; }); $('forma').textContent = 'Su questo dispositivo si può salvare in ' + FORM.filter(function (f) { return puo[f[0]]; }).map(function (f) { return f[1]; }).join(', ') + '.' + (no.length ? ' Non disponibile: ' + no.join(', ') + '.' : ''); }
     }
     d.querySelectorAll('#lingua button').forEach(function (k) { k.classList.toggle('on', k.dataset.l === Cat.lingua); k.setAttribute('aria-pressed', k.dataset.l === Cat.lingua); k.addEventListener('click', function () { Cat.cambiaLingua(k.dataset.l); }); });
-    $('svuota').addEventListener('click', async function () { if (!(await Cat.chiedi('Svuota la memoria', 'Vengono eliminati il file aperto, le tracce del Mixer, la registrazione e i passi da annullare. I file già salvati sul telefono non si toccano.', 'Svuota'))) return; S.doc = S.appunti = S.rec = null; S.mix = []; S.undo = []; S.redo = []; A = Z = cur = 0; sosta = null; Cat.cambia(); await Cat.salva(); setup(); });
+    $('svuota').addEventListener('click', async function () { if (!(await Cat.chiedi('Svuota la memoria', 'Vengono eliminati il file aperto, le tracce del Mixer, la registrazione e i passi da annullare. I file già salvati sul dispositivo non si toccano.', 'Svuota'))) return; S.doc = S.appunti = S.rec = null; S.mix = []; S.undo = []; S.redo = []; A = Z = cur = 0; sosta = null; Cat.cambia(); await Cat.salva(); setup(); });
     $('bInstalla').addEventListener('click', function () { var k = this; k.disabled = true; $('stInstalla').textContent = ''; App.installa().then(function (m) { $('stInstalla').textContent = m; k.disabled = false; }); });
 
-    w.addEventListener('cat-memoria', function (e) { Cat.avviso(e.detail === 'QuotaExceededError' ? 'Spazio sul telefono esaurito: il lavoro resta aperto ma si perde chiudendo l\'app.' : 'Non riesco a conservare il lavoro: si perde chiudendo l\'app.'); });
+    w.addEventListener('cat-memoria', function (e) { Cat.avviso(e.detail === 'QuotaExceededError' ? 'Spazio sul dispositivo esaurito: il lavoro resta aperto ma si perde chiudendo l\'app.' : 'Non riesco a conservare il lavoro: si perde chiudendo l\'app.'); });
     Cat.inizia = async function () { segna(); misure(); scritte(); await Cat.avvia(); cur = 0; tutto();
         try { if (sessionStorage.getItem('baldcat/setup')) { sessionStorage.removeItem('baldcat/setup'); Cat.scheda('setup'); } } catch (e) {}      /* dopo il cambio di lingua */
     };

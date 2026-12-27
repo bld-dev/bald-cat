@@ -1,6 +1,6 @@
 {
-    "name": "Bald Cat",
-    "short_name": "Bald Cat",
+    "name": "bald cat",
+    "short_name": "bald cat",
     "description": "Registra, taglia, modifica e mixa file audio",
     "id": "./index.html",
     "start_url": "./index.html",

@@ -17,20 +17,20 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald cat',
-    versione: '1.00.011',
+    versione: '1.00.012',
 
     presentazione: {
-        titolo: [`Registra, taglia, mixa`, `Record, cut, mix`],
+        titolo: [`Registra, taglia (cut) e mixa<br>From meows to roars!`, `Record, cut and mix<br>From meows to roars!`],
         testo: [
-            [`bald cat è uno studio audio da telefono. Registri o apri un file, lo tagli, aggiungi effetti, sovrapponi più tracce e salvi nel formato che ti serve.`,
-             `bald cat is an audio studio for your phone. Record or open a file, cut it, add effects, layer several tracks and save in the format you need.`],
-            [`I tuoi file non vengono mai modificati: bald cat lavora su una copia e ne salva una nuova. Tutto il lavoro si svolge sul telefono, senza inviare l'audio a nessuno.`,
-             `Your files are never changed: bald cat works on a copy and saves a new one. All the work happens on the phone, and the audio is never sent to anyone.`]
+            [`<b>bald cat</b> è uno studio audio in versione mobile. Registri o apri un file, lo tagli, aggiungi effetti, sovrapponi più tracce e salvi nel formato che ti serve.`,
+             `<b>bald cat</b> is an audio studio in mobile form. Record or open a file, cut it, add effects, layer several tracks and save in the format you need.`],
+            [`I file originali non vengono mai modificati: <b>bald cat</b> lavora su una copia e ne salva una nuova. Tutto il lavoro si svolge sul dispositivo, senza inviare l'audio a nessun server o servizio esterno.`,
+             `The original files are never changed: <b>bald cat</b> works on a copy and saves a new one. All the work happens on the device, and the audio is never sent to any server or external service.`]
         ],
         punti: [
-            [`<b>Registra</b> Con il microfono del telefono o uno esterno, con il controllo della qualità.`, `<b>Record</b> With the phone's microphone or an external one, with a quality check.`],
+            [`<b>Registra</b> Con il microfono del dispositivo o uno esterno, con il controllo della qualità.`, `<b>Record</b> With the device's microphone or an external one, with a quality check.`],
             [`<b>Modifica</b> Taglia, incolla, unisci, fade e 16 effetti da ascoltare prima di applicarli.`, `<b>Edit</b> Cut, paste, join, fade and 16 effects you can hear before applying.`],
-            [`<b>Mixer</b> Più tracce insieme, ognuna con il suo volume e il suo inizio.`, `<b>Mixer</b> Several tracks together, each with its own volume and start.`],
+            [`<b>Mixer</b> Più tracce insieme, ognuna con il suo volume e la sua posizione.`, `<b>Mixer</b> Several tracks together, each with its own volume and position.`],
             [`<b>Formati</b> MP3, M4A, OGG, WebM, WAV, FLAC e AIFF.`, `<b>Formats</b> MP3, M4A, OGG, WebM, WAV, FLAC and AIFF.`]
         ]
     },
@@ -46,23 +46,23 @@ window.MANUALE = {
                     [`Tocca <b>Salva</b>, scegli il formato e salva la copia.`, `Tap <b>Save</b>, choose the format and save the copy.`]
                 ] },
                 { nome: [`Le schede`, `The tabs`], testo: [`Registra, Modifica e Mixer si aprono dalla barra, in basso in verticale e a sinistra in orizzontale. Il Setup si apre dalla rotella delle impostazioni; toccandola di nuovo si chiude.`, `Record, Edit and Mixer open from the bar, at the bottom in portrait and on the left in landscape. Setup opens from the settings gear; tap it again to close.`] },
-                { nome: [`Il lavoro resta`, `Your work stays`], testo: [`Il file aperto, le tracce del Mixer, l'ultima registrazione e i passi da annullare si ritrovano anche dopo aver chiuso l'app. Per averli come file sul telefono, però, bisogna salvarli.`, `The open file, the Mixer tracks, the last recording and the undo steps are still there after closing the app. To have them as files on the phone, though, you need to save them.`] },
+                { nome: [`Il lavoro resta`, `Your work stays`], testo: [`Il file aperto, le tracce del Mixer, l'ultima registrazione e i passi da annullare si ritrovano anche dopo aver chiuso l'app. Per averli come file sul dispositivo, però, bisogna salvarli.`, `The open file, the Mixer tracks, the last recording and the undo steps are still there after closing the app. To have them as files on the device, though, you need to save them.`] },
                 { nome: [`Indietro`, `Back`], testo: [`Porta alla scheda di prima. All'ultimo passo chiede conferma prima di chiudere.`, `Takes you to the previous tab. At the last step it asks before closing.`] }
             ]
         },
         {
             titolo: [`Registra`, `Record`],
             righe: [
-                { testo: [`Il microfono è acceso solo in questa scheda. La prima volta il telefono chiede il permesso di usarlo.`, `The microphone is on only in this tab. The first time, the phone asks for permission to use it.`] },
+                { testo: [`Il microfono è acceso solo in questa scheda. La prima volta il dispositivo chiede il permesso di usarlo.`, `The microphone is on only in this tab. The first time, the device asks for permission to use it.`] },
                 { passi: [`Registrare`, `Recording`], lista: [
                     [`Scegli il microfono e leggi la qualità accanto.`, `Choose the microphone and read the quality next to it.`],
                     [`Fai una prova di volume: le tacche intorno al pulsante devono arrivare al giallo solo nei punti più forti, mai al rosso.`, `Test the volume: the marks around the button should reach yellow only at the loudest points, never red.`],
                     [`Tocca il pulsante grande per iniziare e di nuovo per fermare.`, `Tap the large button to start and again to stop.`]
                 ] },
-                { nome: [`Microfono`, `Microphone`], testo: [`<b>Predefinito</b> è quello scelto dal telefono, <b>Mic 1</b> la modalità vivavoce, <b>Mic 2</b> la modalità telefonata. Cuffie, microfoni USB e Bluetooth compaiono con il loro nome. Non tutti i telefoni li mostrano tutti.`, `<b>Default</b> is the one the phone chooses, <b>Mic 1</b> is speakerphone mode, <b>Mic 2</b> is call mode. Headsets, USB and Bluetooth microphones appear with their own names. Not every phone shows all of them.`] },
+                { nome: [`Microfono`, `Microphone`], testo: [`<b>Predefinito</b> è quello scelto dal dispositivo, <b>Mic 1</b> la modalità vivavoce, <b>Mic 2</b> la modalità telefonata. Cuffie, microfoni USB e Bluetooth compaiono con il loro nome. Non tutti i dispositivi li mostrano tutti.`, `<b>Default</b> is the one the device chooses, <b>Mic 1</b> is speakerphone mode, <b>Mic 2</b> is call mode. Headsets, USB and Bluetooth microphones appear with their own names. Not every device shows all of them.`] },
                 { nome: [`Qualità`, `Quality`], testo: [`Si misura dal suono, quindi serve un po' di voce o di musica. Verde è piena, azzurro è buona, giallo è telefonica: succede spesso con il Bluetooth, e prima di registrare compare un avviso.`, `It is measured from the sound, so it needs some voice or music. Green is full, light blue is good, yellow is phone-call quality: common with Bluetooth, and a warning appears before recording.`] },
                 { nome: [`Guadagno`, `Gain`], testo: [`Alza o abbassa la registrazione, da −50 a +20 dB. Toccando il numero torna a 0. Se il suono è già distorto nel microfono abbassarlo non basta: allontanati.`, `Raises or lowers the recording, from −50 to +20 dB. Tap the number to go back to 0. If the sound is already distorted in the microphone, lowering it is not enough: move away.`] },
-                { nome: [`Mentre registri`, `While recording`], testo: [`Lo schermo resta acceso, se il telefono lo permette, e ogni 10 secondi quello che hai registrato viene messo al sicuro. Per cambiare scheda bisogna prima fermare.`, `The screen stays on, if the phone allows it, and every 10 seconds what you have recorded is stored safely. To change tab you must stop first.`] },
+                { nome: [`Mentre registri`, `While recording`], testo: [`Lo schermo resta acceso, se il dispositivo lo permette, e ogni 10 secondi quello che hai registrato viene messo al sicuro. Per cambiare scheda bisogna prima fermare.`, `The screen stays on, if the device allows it, and every 10 seconds what you have recorded is stored safely. To change tab you must stop first.`] },
                 { sotto: [`Dopo la registrazione`, `After recording`] },
                 { nome: [`Ascolta`, `Play`], testo: [`Fa sentire la registrazione. Con la pausa si riprende dallo stesso punto.`, `Plays the recording. After a pause it resumes from the same point.`] },
                 { nome: [`Modifica`, `Edit`], testo: [`La apre in Modifica, al posto del file aperto.`, `Opens it in Edit, in place of the open file.`] },
@@ -73,7 +73,7 @@ window.MANUALE = {
         {
             titolo: [`Modifica: onda e ascolto`, `Edit: waveform and playback`],
             righe: [
-                { nome: [`Apri`, `Open`], testo: [`Apre un file audio, o l'audio di un video MP4 o WebM. I formati leggibili dipendono dal telefono. Oltre i 15 minuti compare un avviso, perché il telefono può rallentare.`, `Opens an audio file, or the audio of an MP4 or WebM video. Which formats can be read depends on the phone. Beyond 15 minutes a warning appears, because the phone may slow down.`] },
+                { nome: [`Apri`, `Open`], testo: [`Apre un file audio, o l'audio di un video MP4 o WebM. I formati leggibili dipendono dal dispositivo. Oltre i 15 minuti compare un avviso, perché il dispositivo può rallentare.`, `Opens an audio file, or the audio of an MP4 or WebM video. Which formats can be read depends on the device. Beyond 15 minutes a warning appears, because the device may slow down.`] },
                 { nome: [`Un tocco sull'onda`, `Tap the waveform`], testo: [`Sposta il cursore, la linea gialla, e toglie la selezione.`, `Moves the cursor, the yellow line, and clears the selection.`] },
                 { nome: [`Trascina sull'onda`, `Drag on the waveform`], testo: [`Seleziona. Per correggere, trascina una delle due maniglie. Vicino al margine l'onda scorre da sola.`, `Selects. To adjust, drag one of the two handles. Near the edge the waveform scrolls by itself.`] },
                 { nome: [`Due dita`, `Two fingers`], testo: [`Ingrandiscono e spostano la vista. La striccia sotto mostra tutto il file: trascina il riquadro per spostarti.`, `Zoom and move the view. The strip below shows the whole file: drag the frame to move around.`] },
@@ -132,7 +132,7 @@ window.MANUALE = {
         {
             titolo: [`Mixer`, `Mixer`],
             righe: [
-                { testo: [`Qui le tracce suonano insieme. Aggiungi file dal telefono con <b>File audio</b>, anche più di uno, oppure il file aperto con <b>Da Modifica</b>.`, `Here the tracks play together. Add files from the phone with <b>Audio file</b>, even several at once, or the open file with <b>From Edit</b>.`] },
+                { testo: [`Qui le tracce suonano insieme. Aggiungi file dal dispositivo con <b>File audio</b>, anche più di uno, oppure il file aperto con <b>Da Modifica</b>.`, `Here the tracks play together. Add files from the device with <b>Audio file</b>, even several at once, or the open file with <b>From Edit</b>.`] },
                 { nome: [`Spostare una traccia`, `Moving a track`], testo: [`Trascina la sua onda a destra o a sinistra. Per un punto esatto tocca il pulsante con il tempo, per esempio "da 0:00,000", e scrivilo.`, `Drag its waveform right or left. For an exact point tap the button with the time, for example "at 0:00.000", and enter it.`] },
                 { nome: [`Volume`, `Volume`], testo: [`Il cursore sotto l'onda, da 0 a 150%. Si può muovere anche durante l'ascolto.`, `The slider below the waveform, from 0 to 150%. You can move it during playback too.`] },
                 { nome: [`Muto e ×`, `Mute and ×`], testo: [`<b>Muto</b> esclude la traccia senza toglierla. <b>×</b> la toglie, dopo una conferma.`, `<b>Mute</b> leaves the track out without removing it. <b>×</b> removes it, after confirmation.`] },
@@ -149,7 +149,7 @@ window.MANUALE = {
                 { nome: [`MP3`, `MP3`], testo: [`Si legge ovunque. Da 128 a 320 kbps: più è alto, migliore è il suono e più pesa il file. Nel dubbio scegli questo, a 192.`, `Plays everywhere. From 128 to 320 kbps: the higher, the better the sound and the larger the file. If in doubt choose this, at 192.`] },
                 { nome: [`M4A, OGG, WebM`, `M4A, OGG, WebM`], testo: [`A parità di peso suonano meglio dell'MP3, ma non tutti i lettori li aprono.`, `At the same size they sound better than MP3, but not every player opens them.`] },
                 { nome: [`WAV, FLAC, AIFF`, `WAV, FLAC, AIFF`], testo: [`Senza perdita di qualità, adatti a lavorarci ancora. FLAC pesa meno degli altri due. Il WAV a 32 bit serve solo per altri programmi audio.`, `No loss of quality, good for further work. FLAC is smaller than the other two. 32-bit WAV is only for other audio software.`] },
-                { testo: [`Compaiono solo i formati che il tuo telefono sa creare: l'elenco è in Setup. Se il suono è troppo forte il volume viene abbassato quanto basta, con un avviso.`, `Only the formats your phone can create appear: the list is in Setup. If the sound is too loud the volume is lowered just enough, with a message.`] }
+                { testo: [`Compaiono solo i formati che il tuo dispositivo sa creare: l'elenco è in Setup. Se il suono è troppo forte il volume viene abbassato quanto basta, con un avviso.`, `Only the formats your device can create appear: the list is in Setup. If the sound is too loud the volume is lowered just enough, with a message.`] }
             ]
         },
         {
@@ -158,8 +158,8 @@ window.MANUALE = {
                 { nome: [`Lingua`, `Language`], testo: [`Italiano o inglese. Il lavoro aperto resta.`, `Italian or English. Your open work stays.`] },
                 { nome: [`Tutorial`, `Tutorial`], testo: [`Apre queste pagine.`, `Opens these pages.`] },
                 { nome: [`Memoria`, `Storage`], testo: [`Dice quanto spazio occupa il lavoro in corso. <b>Svuota la memoria</b> elimina il file aperto, le tracce, la registrazione e i passi da annullare, e non si può tornare indietro. I file già salvati non si toccano.`, `Shows how much space your current work takes up. <b>Clear storage</b> deletes the open file, the tracks, the recording and the undo steps, and cannot be undone. Files already saved are not touched.`] },
-                { nome: [`Installa`, `Install`], testo: [`Mette bald cat tra le app del telefono. Non compare se l'hai già aperto come app. Su iPhone usa Condividi, poi Aggiungi alla schermata Home.`, `Adds bald cat to the phone's apps. It does not appear if you already opened it as an app. On iPhone use Share, then Add to Home Screen.`] },
-                { nome: [`Formati`, `Formats`], testo: [`L'elenco dei formati in cui questo telefono può salvare.`, `The list of formats this phone can save in.`] }
+                { nome: [`Installa`, `Install`], testo: [`Mette <b>bald cat</b> tra le app del dispositivo. Non compare se l'hai già aperto come app. Su iPhone usa Condividi, poi Aggiungi alla schermata Home.`, `Adds <b>bald cat</b> to the device's apps. It does not appear if you already opened it as an app. On iPhone use Share, then Add to Home Screen.`] },
+                { nome: [`Formati`, `Formats`], testo: [`L'elenco dei formati in cui questo dispositivo può salvare.`, `The list of formats this device can save in.`] }
             ]
         }
     ]
