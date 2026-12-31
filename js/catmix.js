@@ -2,7 +2,7 @@
    Traccia = suono (js/catcore.js) + { vol: 0-1.5, inizio: campioni, muto }. Si sposta trascinando la sua onda. */
 (function (w, d) {
     'use strict';
-    var $ = function (x) { return d.getElementById(x); }, SR = 48000, pos = 0, COL = ['#8fd0ff', '#2ee59d', '#ff9f43', '#c47dff', '#ffd60a', '#ff7a90'];
+    var $ = function (x) { return d.getElementById(x); }, SR = 48000, pos = 0, COL = ['#4db2ff', '#2ee59d', '#ff9f43', '#c47dff', '#ffd60a', '#ff7a90'];
     function T() { return Cat.S.mix; }
     function fine() { return T().reduce(function (m, t) { return Math.max(m, t.inizio + t.n); }, 0); }
     function scala() { return Math.max(fine() * 1.08, 5 * SR); }
@@ -27,7 +27,7 @@
         T().forEach(function (t, i) {
             var el = d.createElement('div'); el.className = 'tr'; el.style.setProperty('--c', COL[i % COL.length]);
             el.innerHTML = '<div class="tr-a"><b></b><button type="button" class="btn mini tr-i"></button><button type="button" class="btn mini tr-m">Muto</button><button type="button" class="btn mini tr-x">×</button></div>' +
-                '<div class="tr-o"><canvas></canvas><i class="cur"></i></div><label class="tr-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500 v5 h3.500 L12 18.500 v-13 L7.500 9.500 Z M15.500 9 a4 4 0 0 1 0 6 M18 6.500 a8 8 0 0 1 0 11"/></svg><input type="range" min="0" max="150" step="1"><span></span></label>';
+                '<div class="tr-o" data-swipe-proprio><canvas></canvas><i class="cur"></i></div><label class="tr-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500 v5 h3.500 L12 18.500 v-13 L7.500 9.500 Z M15.500 9 a4 4 0 0 1 0 6 M18 6.500 a8 8 0 0 1 0 11"/></svg><input type="range" min="0" max="150" step="1"><span></span></label>';
             el.querySelector('b').textContent = t.nome;
             var m = el.querySelector('.tr-m'), v = el.querySelector('input'), s = el.querySelector('span'), q = el.querySelector('.tr-i'), x = el.querySelector('.tr-x');
             q.textContent = 'da ' + Cat.tempo(t.inizio); q.setAttribute('aria-label', 'Punto di inizio di ' + t.nome); x.setAttribute('aria-label', 'Togli ' + t.nome); v.setAttribute('aria-label', 'Volume di ' + t.nome);
@@ -39,7 +39,7 @@
             q.addEventListener('click', async function () { var n = await Cat.chiediTempo('Inizio di ' + t.nome, t.inizio, 3600 * SR); if (n === null) return; t.inizio = n; dopo(); });
             function dopo() { q.textContent = 'da ' + Cat.tempo(t.inizio); Cat.salva(); disegna(); if (CatPlayer.attivo()) suona(); }      /* continua dal punto in cui era */
             var o = el.querySelector('.tr-o'), da = null;
-            o.addEventListener('pointerdown', function (e) { o.setPointerCapture(e.pointerId); da = { x: e.clientX, i: t.inizio, s: scala() / o.clientWidth, m: false }; });
+            o.addEventListener('pointerdown', function (e) { if (Cat.inCambio()) return; o.setPointerCapture(e.pointerId); da = { x: e.clientX, i: t.inizio, s: scala() / o.clientWidth, m: false }; });
             o.addEventListener('pointermove', function (e) { if (!da) return; var dx = e.clientX - da.x; if (!da.m && Math.abs(dx) < 7) return; da.m = true; t.inizio = Math.max(0, Math.round((da.i + dx * da.s) / 48) * 48); q.textContent = 'da ' + Cat.tempo(t.inizio); disegna(); });
             o.addEventListener('pointerup', function (e) {
                 if (!da) return; if (da.m) dopo(); else { pos = Math.max(0, Math.min(fine(), Math.round((e.clientX - o.getBoundingClientRect().left) * da.s))); if (CatPlayer.attivo()) suona(); cursore(); } da = null;

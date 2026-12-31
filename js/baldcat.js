@@ -34,7 +34,7 @@
         /* Mixer */
         'Nessuna traccia': 'No tracks', 'Aggiungi file audio': 'Add audio files', 'Aggiungi il file di Modifica': 'Add the file from Edit', '+ File audio': '+ Audio file', '+ Da Modifica': '+ From Edit', 'Mix in Modifica': 'Mix to Edit', 'Salva il mix': 'Save the mix', 'Muto': 'Mute', 'Togli la traccia': 'Remove the track', 'Togli': 'Remove', 'In Modifica non c\'è nessun file aperto.': 'There is no file open in Edit.',
         /* Setup */
-        'Lingua': 'Language', 'Memoria': 'Storage', 'Svuota la memoria': 'Clear storage', 'Svuota': 'Clear', 'Installa bald cat': 'Install bald cat', 'Installa': 'Install', 'Formati': 'Formats', 'Versione e crediti': 'Version and credits', 'Coccolato da': 'Cuddled by', ': lamejs, dal progetto LAME (licenza LGPL)': ': lamejs, from the LAME project (LGPL license)',
+        'Lingua': 'Language', 'Memoria': 'Storage', 'Svuota la memoria': 'Clear storage', 'Svuota': 'Clear', 'Installa bald cat': 'Install bald cat', 'Installa': 'Install', 'Formati': 'Formats', 'Versione e crediti': 'Version and credits', 'Coccolato da': 'Cuddled by', 'MP3: lamejs, dal progetto LAME (licenza LGPL).': 'MP3: lamejs, from the LAME project (LGPL license).', 'Licenze': 'Licenses',
         'Vengono eliminati il file aperto, le tracce del Mixer, la registrazione e i passi da annullare. I file già salvati sul dispositivo non si toccano.': 'This deletes the open file, the Mixer tracks, the recording and the undo steps. Files already saved on the device are not touched.',
         'Spazio sul dispositivo esaurito: il lavoro resta aperto ma si perde chiudendo l\'app.': 'The device is out of space: your work stays open but will be lost when you close the app.', 'Non riesco a conservare il lavoro: si perde chiudendo l\'app.': 'Your work cannot be stored: it will be lost when you close the app.',
         /* avviso di chiusura */
@@ -103,36 +103,87 @@
     var $ = function (x) { return d.getElementById(x); }, SR = 48000, S = Cat.S, LUNGO = 15 * 60, b = d.body;
 
     /* ---------- schede ----------
-       "indietro" porta alla scheda prima; dalla prima scheda compare l'avviso di chiusura di js/base.js.
-       Su Android ogni cambio di scheda aggiunge un CloseWatcher (riceve il tasto indietro), altrove una voce nella cronologia */
-    var AVVIO = Date.now(), scheda = 'modifica', strada = [], guardie = [], esce = false, android = /Android/i.test(navigator.userAgent) && !!w.CloseWatcher;
-    function parte(k) { return { registra: w.CatRecorder, mixer: w.CatMix, modifica: { entra: function () { misure(); tutto(); }, esci: pausa }, setup: { entra: setup, esci: function () {} } }[k]; }
-    function cambia(k) {
-        var a = $('s-' + scheda), z = $('s-' + k), calmo = w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160;
-        parte(scheda).esci(); scheda = k; segna();
-        var x = a.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calmo, fill: 'forwards' });
-        x.onfinish = function () { x.cancel(); d.querySelectorAll('.sch').forEach(function (s) { s.hidden = s !== $('s-' + scheda); }); b.dataset.scheda = scheda; w.scrollTo(0, 0); if (k === scheda) { z.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calmo }); parte(k).entra(); } };
-    }
-    function segna() { d.querySelectorAll('.barra button').forEach(function (e) { if (e.dataset.v === scheda) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); }); if (scheda === 'setup') $('vSetup').setAttribute('aria-current', 'page'); else $('vSetup').removeAttribute('aria-current'); }
-    function indietro() { esce = false; var k = strada.pop(); if (k && k !== scheda) cambia(k); }
+       Si cambiano dalla barra o con lo swipe. Intestazione e contenuto sfumano (.25 s ed .25 s), poi l'evidenziazione della barra scorre sulla scheda scelta.
+       "scheda" = scheda scelta; b.dataset.scheda = quella che si vede, 'setup' con il Setup aperto. */
+    var NOMI = ['registra', 'modifica', 'mixer'], PRIMA = 1;                   /* ordine della barra; scheda che si apre all'avvio */
+    var barra = d.querySelector('.barra'), tasti = barra.querySelectorAll('button'), scheda = NOMI[PRIMA], passoSetup = null;
+    var cambio = null, luce = null, sfumaFino = 0, tocco = null;
+    function parte(k) { return { registra: w.CatRecorder, mixer: w.CatMix, modifica: { entra: function () { misure(); tutto(); }, esci: pausa } }[k]; }
+    function accendi() { barra.style.setProperty('--i', NOMI.indexOf(scheda)); tasti.forEach(function (e) { if (e.dataset.v === scheda) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); }); }
+    function vedi(k) { d.querySelectorAll('.sch').forEach(function (s) { s.hidden = s !== $('s-' + k); }); b.dataset.scheda = k; w.scrollTo(0, 0); }
+    /* mentre si registra non si cambia scheda e non si esce */
+    function occupato() { if (!w.CatRecorder.registra()) return false; Cat.avviso('Prima ferma la registrazione.'); return true; }
     Cat.scheda = function (k) {
-        if (k === scheda) return;
-        if (w.CatRecorder.registra()) { Cat.avviso('Prima ferma la registrazione.'); return; }
-        strada.push(scheda);
-        if (android) { try { var c = new w.CloseWatcher(); c.onclose = function () { guardie.pop(); if (w.CatRecorder.registra()) { strada.pop(); Cat.avviso('Prima ferma la registrazione.'); return; } indietro(); }; guardie.push(c); } catch (e) {} }
-        else history.pushState({ chiudi: 1, cat: strada.length, id: AVVIO }, '');
-        cambia(k);
+        if (k === scheda || passoSetup || occupato()) return;
+        var attesa = w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250;
+        parte(scheda).esci(); scheda = k; App.ricordaScheda(NOMI.indexOf(k));
+        clearTimeout(cambio); clearTimeout(luce); sfumaFino = Date.now() + 2 * attesa;
+        b.classList.add('cambia');
+        cambio = setTimeout(function mostra() {
+            if (tocco) { cambio = setTimeout(mostra, 30); return; }            /* altro swipe in corso: si aspetta */
+            vedi(scheda); b.classList.remove('cambia'); parte(scheda).entra();
+            luce = setTimeout(accendi, attesa);
+        }, attesa);
     };
-    if (!android) w.addEventListener('popstate', function (e) { var n = e.state && e.state.cat || 0; if (n && e.state.id !== AVVIO) { history.go(-n); return; }      /* voci di prima del cambio di lingua: si saltano */
-        while (strada.length > n) indietro(); });
-    d.querySelectorAll('.barra button').forEach(function (e) { e.addEventListener('click', function () { Cat.scheda(e.dataset.v); }); });
-    /* rotella: apre il Setup; toccata di nuovo lo chiude e torna alla scheda di prima, come "indietro" */
-    $('vSetup').addEventListener('click', function () {
-        if (scheda !== 'setup') { Cat.scheda('setup'); return; }
-        if (esce) return;
-        esce = true;
-        if (!android) history.back(); else if (guardie.length) guardie[guardie.length - 1].close(); else indietro();
+    /* true mentre le schede stanno sfumando: onde e tracce, allora, non si trascinano */
+    Cat.inCambio = function () { return Date.now() < sfumaFino; };
+    tasti.forEach(function (e) { e.addEventListener('click', function () { Cat.scheda(e.dataset.v); }); });
+
+    /* swipe: verso sinistra la scheda dopo, verso destra quella prima, in giro circolare. Non vale su cursori e campi, sulle parti che si trascinano
+       (data-swipe-proprio), nel Setup, con una finestra aperta e in orizzontale */
+    d.addEventListener('touchstart', function (e) {
+        tocco = null;
+        if (passoSetup || w.matchMedia('(orientation: landscape)').matches) return;
+        if (e.touches.length !== 1 || d.querySelector('dialog[open]') || e.target.closest('.barra, input, textarea, select')) return;
+        if (!Cat.inCambio() && e.target.closest('[data-swipe-proprio]')) return;
+        tocco = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        var el = e.target;                                                     /* in ascolto sull'elemento toccato: gli eventi arrivano anche se intanto la schermata cambia */
+        function fine(ev) {
+            el.removeEventListener('touchend', fine); el.removeEventListener('touchcancel', fine);
+            var t = tocco; tocco = null; if (!t || ev.type !== 'touchend') return;
+            var dx = ev.changedTouches[0].clientX - t.x, dy = ev.changedTouches[0].clientY - t.y;
+            if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+            Cat.scheda(NOMI[(NOMI.indexOf(scheda) + (dx < 0 ? 1 : -1) + NOMI.length) % NOMI.length]);
+        }
+        el.addEventListener('touchend', fine, { passive: true }); el.addEventListener('touchcancel', fine, { passive: true });
+    }, { passive: true });
+
+    /* ---------- indietro ----------
+       Ogni cosa che si apre (qui il Setup) si mette in cima a "strada" con la sua funzione di chiusura; indietro chiude l'ultima.
+       Con la strada vuota compare l'avviso di chiusura di js/base.js.
+       Su Android ogni passo ha un CloseWatcher (riceve il comando indietro), altrove una voce nella cronologia */
+    var AVVIO = Date.now(), strada = [], inRitorno = 0, sospesi = [], android = /Android/i.test(navigator.userAgent) && !!w.CloseWatcher;
+    function spia(p) {
+        /* senza un tocco recente i browser non lo permettono: allora si aspetta il prossimo tocco */
+        if (navigator.userActivation && !navigator.userActivation.isActive) { d.addEventListener('click', function () { if (strada.indexOf(p) >= 0) spia(p); }, { once: true, capture: true }); return; }
+        if (!android && inRitorno) { sospesi.push(p); return; }                /* si sta ancora tornando indietro: la voce si aggiunge dopo */
+        if (!android) { history.pushState({ chiudi: 1, passo: strada.indexOf(p) + 1, id: AVVIO }, ''); p.voce = true; return; }
+        try { p.w = new w.CloseWatcher(); p.w.onclose = function () { p.w = null; togli(p); }; } catch (e) {}
+    }
+    function apriPasso(chiudi) { var p = { chiudi: chiudi }; strada.push(p); spia(p); return p; }
+    function togli(p) { var i = strada.indexOf(p); if (i < 0) return; while (strada.length > i) { var q = strada.pop(); if (q.w) { var x = q.w; q.w = null; x.destroy(); } q.chiudi(); } }
+    /* passo aperto senza un tocco (Setup riaperto tornando dal Tutorial): il primo indietro arriva a js/base.js, che lo passa qui */
+    App.indietro = function () { if (occupato()) return true; var p = strada[strada.length - 1]; if (!p || p.w || p.voce) return false; togli(p); return true; };
+    /* chiusura chiesta da un pulsante dell'app: si tolgono anche le voci dalla cronologia */
+    function chiudiPasso(p) {
+        var i = strada.indexOf(p); if (i < 0) return;
+        var n = strada.slice(i).filter(function (q) { return q.voce; }).length; togli(p);
+        if (n) { inRitorno++; history.go(-n); }
+    }
+    if (!android) w.addEventListener('popstate', function (e) {
+        if (inRitorno) { if (!--inRitorno) sospesi.splice(0).forEach(function (p) { if (strada.indexOf(p) >= 0) spia(p); }); return; }
+        var s = e.state || {}, n = s.passo || 0; if (n && s.id !== AVVIO) { history.go(-n); return; }      /* voci di prima di un ricaricamento: si saltano */
+        if (strada.length > n) togli(strada[n]);
     });
+
+    /* rotella: apre il Setup; toccata di nuovo lo chiude e si torna alla scheda di prima, come "indietro" */
+    function apriSetup() {
+        if (occupato()) return;
+        clearTimeout(cambio); clearTimeout(luce); b.classList.remove('cambia'); accendi();
+        parte(scheda).esci(); vedi('setup'); $('vSetup').setAttribute('aria-current', 'page'); setup();
+        passoSetup = apriPasso(function () { passoSetup = null; $('vSetup').removeAttribute('aria-current'); vedi(scheda); parte(scheda).entra(); });
+    }
+    $('vSetup').addEventListener('click', function () { if (passoSetup) chiudiPasso(passoSetup); else apriSetup(); });
     /* presentazione e manuale: si aspetta che il lavoro sia in memoria; al ritorno si riapre il Setup, come dopo il cambio di lingua. Se la pagina viene ripresa com'era, il segno non serve */
     $('tutorial').addEventListener('click', async function () { try { sessionStorage.setItem('baldcat/setup', '1'); await Cat.salva(); await Cat.attesa(); } catch (e) {} App.vai('manualecat.html'); });
     w.addEventListener('pageshow', function (e) { if (e.persisted) try { sessionStorage.removeItem('baldcat/setup'); } catch (er) {} });
@@ -216,17 +267,17 @@
         /* righello */
         var per = (vz - va) / SR, pass = [.01, .02, .05, .1, .2, .5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find(function (p) { return per / p <= W / K / 62; }) || 1200;
         g.font = 11 * K + 'px ' + getComputedStyle(b).fontFamily; g.textAlign = 'center'; g.textBaseline = 'middle';
-        for (i = Math.ceil(va / SR / pass); i * pass * SR <= vz; i++) { var x = px(i * pass * SR), t = Cat.tempo(i * pass * SR); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x, R, K, h); g.fillStyle = '#d5e8f6'; if (x > 18 * K && x < W - 18 * K) g.fillText(pass >= 1 ? t.split(/[.,]/)[0] : t.slice(0, pass >= .1 ? -2 : -1), x, R / 2); }
+        for (i = Math.ceil(va / SR / pass); i * pass * SR <= vz; i++) { var x = px(i * pass * SR), t = Cat.tempo(i * pass * SR); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x, R, K, h); g.fillStyle = '#a9b8c6'; if (x > 18 * K && x < W - 18 * K) g.fillText(pass >= 1 ? t.split(/[.,]/)[0] : t.slice(0, pass >= .1 ? -2 : -1), x, R / 2); }
         g.save(); g.translate(0, R);
-        if (haSel()) { g.fillStyle = 'rgba(135,206,250,.17)'; g.fillRect(px(A), 0, px(Z) - px(A), h); }
-        onda(g, s, va, vz, W, h, '#ffffff', '#9fd4f5', A, Z);
+        if (haSel()) { g.fillStyle = 'rgba(77,178,255,.17)'; g.fillRect(px(A), 0, px(Z) - px(A), h); }
+        onda(g, s, va, vz, W, h, '#ffffff', '#4db2ff', A, Z);
         g.fillStyle = 'rgba(148,161,172,.35)'; g.fillRect(0, h / 2, W, K);
-        if (haSel()) [A, Z].forEach(function (q, j) { var X = px(q); if (X < -20 * K || X > W + 20 * K) return; g.fillStyle = '#c9e9ff'; g.fillRect(X - K, 0, 2 * K, h); g.beginPath(); g.roundRect(X - 9 * K, j ? h - 34 * K : 0, 18 * K, 34 * K, 6 * K); g.fill(); g.fillStyle = '#0c2238'; g.fillRect(X - 3 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); g.fillRect(X + 1.500 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); });
+        if (haSel()) [A, Z].forEach(function (q, j) { var X = px(q); if (X < -20 * K || X > W + 20 * K) return; g.fillStyle = '#4db2ff'; g.fillRect(X - K, 0, 2 * K, h); g.beginPath(); g.roundRect(X - 9 * K, j ? h - 34 * K : 0, 18 * K, 34 * K, 6 * K); g.fill(); g.fillStyle = '#00101f'; g.fillRect(X - 3 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); g.fillRect(X + 1.500 * K, (j ? h - 24 * K : 10 * K), 1.500 * K, 14 * K); });
         var c = test !== null ? test : sosta !== null ? sosta : haSel() ? null : cur; if (c !== null) { g.fillStyle = test === null && sosta === null ? '#ffd60a' : '#ffffff'; g.fillRect(px(c) - K, 0, 2 * K, h); }
         g.restore();
         /* tutto il file, con il tratto visibile */
-        var mw = cvm.width, mh = cvm.height; onda(m, s, 0, n(), mw, mh, '#ffffff', '#6fa3c4', A, Z);
-        var a = va / n() * mw, z = Math.max(a + 4 * K, vz / n() * mw); m.fillStyle = 'rgba(135,206,250,.16)'; m.fillRect(a, 0, z - a, mh); m.strokeStyle = '#c9e9ff'; m.lineWidth = K * 1.500; m.strokeRect(a + K * .75, K * .75, z - a - K * 1.500, mh - K * 1.500);
+        var mw = cvm.width, mh = cvm.height; onda(m, s, 0, n(), mw, mh, '#ffffff', '#2f78b3', A, Z);
+        var a = va / n() * mw, z = Math.max(a + 4 * K, vz / n() * mw); m.fillStyle = 'rgba(77,178,255,.16)'; m.fillRect(a, 0, z - a, mh); m.strokeStyle = '#4db2ff'; m.lineWidth = K * 1.500; m.strokeRect(a + K * .75, K * .75, z - a - K * 1.500, mh - K * 1.500);
         if (c !== null) { m.fillStyle = '#fff'; m.fillRect(c / n() * mw, 0, K, mh); }
     }
     function scritte() {
@@ -246,7 +297,7 @@
     var dita = new Map(), gesto = null, orlo = 0;
     function tx(x) { var r = cv.getBoundingClientRect(); return va + (x - r.left) / r.width * (vz - va); }
     cv.addEventListener('pointerdown', function (e) {
-        if (!S.doc) return; cv.setPointerCapture(e.pointerId); dita.set(e.pointerId, e.clientX);
+        if (!S.doc || Cat.inCambio()) return; cv.setPointerCapture(e.pointerId); dita.set(e.pointerId, e.clientX);
         if (dita.size === 2) { var p = Array.from(dita.values()); gesto = { t: 'zoom', d: Math.max(20, Math.abs(p[0] - p[1])), c: tx((p[0] + p[1]) / 2), L: vz - va }; return; }
         if (dita.size > 2) return;
         var r = cv.getBoundingClientRect(), k = r.width / (vz - va), x = e.clientX - r.left, da = Math.abs((A - va) * k - x), dz = Math.abs((Z - va) * k - x);
@@ -273,12 +324,12 @@
     cv.addEventListener('wheel', function (e) { if (!S.doc) return; e.preventDefault(); zoom(e.deltaY > 0 ? 1.25 : .8, tx(e.clientX)); }, { passive: false });
     var sp = null;
     function mini(e) { var r = cvm.getBoundingClientRect(), c = (e.clientX - r.left) / r.width * n() - sp, L = vz - va; vista(c - L / 2, c + L / 2); }
-    cvm.addEventListener('pointerdown', function (e) { if (!S.doc) return; cvm.setPointerCapture(e.pointerId); var r = cvm.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * n(); sp = t >= va && t <= vz ? t - (va + vz) / 2 : 0; mini(e); });
+    cvm.addEventListener('pointerdown', function (e) { if (!S.doc || Cat.inCambio()) return; cvm.setPointerCapture(e.pointerId); var r = cvm.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * n(); sp = t >= va && t <= vz ? t - (va + vz) / 2 : 0; mini(e); });
     cvm.addEventListener('pointermove', function (e) { if (sp !== null) mini(e); });
     ['pointerup', 'pointercancel'].forEach(function (t) { cvm.addEventListener(t, function () { sp = null; }); });
     function zoom(f, c) { if (c === undefined) c = test !== null ? test : haSel() ? (A + Z) / 2 : cur >= va && cur <= vz ? cur : (va + vz) / 2; var L = Math.max(480, Math.min(n(), (vz - va) * f)), q = Math.max(0, Math.min(1, (c - va) / (vz - va))); vista(c - q * L, c - q * L + L); }
     $('zPiu').addEventListener('click', function () { zoom(.5); }); $('zMeno').addEventListener('click', function () { zoom(2); });
-    w.addEventListener('resize', function () { if (scheda === 'modifica') { misure(); disegna(); } });
+    w.addEventListener('resize', function () { if (b.dataset.scheda === 'modifica') { misure(); disegna(); } });
 
     /* ---------- ascolto ---------- */
     function tastoPlay() { var s = CatPlayer.attivo(); $('play').classList.toggle('attivo', s); $('play').setAttribute('aria-label', s ? 'Pausa' : 'Ascolta'); }
@@ -451,7 +502,13 @@
     $('bInstalla').addEventListener('click', function () { var k = this; k.disabled = true; $('stInstalla').textContent = ''; App.installa().then(function (m) { $('stInstalla').textContent = m; k.disabled = false; }); });
 
     w.addEventListener('cat-memoria', function (e) { Cat.avviso(e.detail === 'QuotaExceededError' ? 'Spazio sul dispositivo esaurito: il lavoro resta aperto ma si perde chiudendo l\'app.' : 'Non riesco a conservare il lavoro: si perde chiudendo l\'app.'); });
-    Cat.inizia = async function () { segna(); misure(); scritte(); await Cat.avvia(); cur = 0; tutto();
-        try { if (sessionStorage.getItem('baldcat/setup')) { sessionStorage.removeItem('baldcat/setup'); Cat.scheda('setup'); } } catch (e) {}      /* dopo il cambio di lingua */
+    Cat.inizia = async function () {
+        var ritorno = false; try { ritorno = !!sessionStorage.getItem('baldcat/setup'); sessionStorage.removeItem('baldcat/setup'); } catch (e) {}      /* dopo il cambio di lingua o il Tutorial si riapre il Setup */
+        var k = scheda = NOMI[App.schedaIniziale(NOMI.length, PRIMA, ritorno)];
+        accendi(); vedi(k); if (k === 'modifica') misure(); scritte(); await Cat.avvia(); cur = 0; tutto();
+        if (ritorno) { apriSetup(); return; }
+        if (passoSetup || k === 'modifica' || scheda !== k) return;
+        parte(k).entra();
+        if (k === 'registra') d.addEventListener('click', function () { CatPlayer.contesto().resume(); }, { once: true, capture: true });      /* senza un tocco il browser tiene fermo l'audio */
     };
 })(window, document);

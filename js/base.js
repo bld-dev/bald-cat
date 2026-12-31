@@ -3,8 +3,10 @@
    2. Avviso "Vuoi chiudere ...?" all'ultimo "indietro"
    3. Installazione come app
    4. Funzionamento senza rete (registra sw.js)
+   5. Scheda aperta, da ritrovare quando si ricarica la pagina
 
    App.t(testo)        traduzione delle scritte di questo file; le app in piu' lingue la sostituiscono con la loro
+   App.indietro()      restituisce true se c'era ancora qualcosa da chiudere (per esempio il Setup): allora l'avviso non compare
    App.vai(pagina)     cambia pagina con la dissolvenza
    App.durata()        durata della dissolvenza in uscita, in millisecondi
    App.installata()    true se la pagina e' aperta dentro l'app installata
@@ -44,10 +46,14 @@
         if (!t.disabled) anima(t);
         /* collegamento a un'altra pagina dell'app: prima la dissolvenza */
         if (t.nodeName !== 'A' || e.defaultPrevented || t.hasAttribute('download')) return;
+        if (t.target === '_blank') return;
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || t.origin !== location.origin) return;
         e.preventDefault();
         A.vai(t.href);
     });
+
+    /* la pressione lunga non apre il menu del browser */
+    d.addEventListener('contextmenu', function (e) { if (!e.target.closest('input, textarea')) e.preventDefault(); });
 
     /* ---------------- 2. avviso di chiusura ----------------
        Se la pagina prima nella cronologia e' una di CONFIG.pagine, indietro ci torna normalmente. Altrimenti e' l'ultimo
@@ -76,6 +82,7 @@
         if (/Android/i.test(navigator.userAgent) && w.CloseWatcher) {
             try { spia = new w.CloseWatcher(); spia.onclose = function () { spia = null; chiedi(); }; return; } catch (e) { spia = null; }
         }
+        if (d.getElementById('sp')) return;                 /* splash: una voce in piu' lo lascerebbe nella cronologia, dietro all'app */
         if (history.state && history.state.chiudi) { guardia = true; return; }
         function metti() {
             d.removeEventListener('click', metti, true);
@@ -87,6 +94,7 @@
 
     function chiedi() {
         if (inUscita) return;
+        if (A.indietro && A.indietro()) { arma(); return; }
         if (!avviso) {
             avviso = d.createElement('dialog'); avviso.className = 'chiudi-app';
             avviso.innerHTML = '<p></p><div><button type="button" value="no"></button><button type="button" value="si"></button></div>';
@@ -141,6 +149,17 @@
         d.body.classList.remove('fade-out');
         d.body.style.animation = 'none'; void d.body.offsetWidth; d.body.style.animation = '';
     });
+
+    /* ---------------- 5. scheda aperta ---------------- */
+    var CHIAVE = CONFIG.id + '/scheda';
+    function ricaricata() { var n = performance.getEntriesByType('navigation')[0]; return !!n && n.type === 'reload'; }
+    A.ricordaScheda = function (n) { try { sessionStorage.setItem(CHIAVE, n); } catch (e) {} };
+    /* scheda da mostrare all'apertura: quella che era aperta se la pagina e' stata ricaricata o se si torna dal Tutorial ("ritorno"), altrimenti "prima" */
+    A.schedaIniziale = function (quante, prima, ritorno) {
+        var n = NaN;
+        try { if (ricaricata() || ritorno) n = parseInt(sessionStorage.getItem(CHIAVE), 10); else sessionStorage.removeItem(CHIAVE); } catch (e) {}
+        return n >= 0 && n < quante ? n : prima;
+    };
 
     /* ---------------- 3. installazione ---------------- */
     var proposta = null, errore = '';       /* proposta del browser, tenuta per il pulsante Installa; errore di sw.js */

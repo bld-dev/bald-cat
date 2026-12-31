@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#15466c">
+<meta name="theme-color" content="#0b2a4a">
 <title>bald cat</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/base.css?v=1.00.013">
-<link rel="stylesheet" href="css/baldcat.css?v=1.00.013">
-<link rel="stylesheet" href="css/sky.css?v=1.00.013">
-<script src="js/config.js?v=1.00.013"></script>
-<script src="js/base.js?v=1.00.013"></script>
+<link rel="stylesheet" href="css/base.css?v=1.00.015">
+<link rel="stylesheet" href="css/baldcat.css?v=1.00.015">
+<link rel="stylesheet" href="css/sky.css?v=1.00.015">
+<script src="js/config.js?v=1.00.015"></script>
+<script src="js/base.js?v=1.00.015"></script>
 </head>
 <body data-scheda="modifica">
 
@@ -56,9 +56,9 @@
         <div class="info"><b id="dNome"></b><span id="dInfo"></span></div>
         <button type="button" class="levetta" id="salva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 v11 M7.500 11 l4.500 4.500 4.500-4.500 M4.500 19.500 h15"/></svg>Salva</button>
     </div>
-    <div class="onda" id="onda"><canvas id="cv" role="img" aria-label="Forma d'onda"></canvas>
+    <div class="onda" id="onda"><canvas id="cv" data-swipe-proprio role="img" aria-label="Forma d'onda"></canvas>
         <div class="vuoto" id="vuoto" hidden><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 20 h4 M12 14 v12 M19 8 v24 M26 3 v34 M33 11 v18 M40 5 v30 M47 13 v14 M54 17 v6 M59 20 h3"/></svg><p>Nessun file aperto</p><button type="button" class="btn pieno" id="apri2">Apri un file audio</button></div></div>
-    <canvas class="mini" id="cvm" aria-hidden="true"></canvas>
+    <canvas class="mini" id="cvm" data-swipe-proprio aria-hidden="true"></canvas>
     <div class="tempi"><button type="button" id="tA"><small>Inizio</small><b></b></button><button type="button" id="tZ"><small>Fine</small><b></b></button><button type="button" id="tD"><small>Selezione</small><b></b></button></div>
     <div class="trasp">
         <button type="button" class="btn" id="zInizio" aria-label="Vai all'inizio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 v14"/><path class="pieno-i" d="M18 5 L8.500 12 L18 19 Z"/></svg></button>
@@ -97,14 +97,14 @@
 
 <!-- ---------- Setup ---------- -->
 <main class="sch" id="s-setup" hidden>
-    <div class="box"><div class="section-title">Lingua</div><div class="due" id="lingua"><button type="button" class="btn" data-l="en" lang="en">English</button><button type="button" class="btn" data-l="it" lang="it">Italiano</button></div></div>
-    <div class="box"><button type="button" class="btn largo" id="tutorial">Tutorial</button></div>
-    <div class="box"><div class="section-title">Memoria</div><p class="testo" id="memo"></p><button type="button" class="btn largo" id="svuota">Svuota la memoria</button></div>
     <div class="box" id="installa" hidden><div class="section-title">Installa bald cat</div><button type="button" class="btn largo" id="bInstalla">Installa</button><div class="status" id="stInstalla"></div></div>
+    <div class="box"><button type="button" class="btn largo" id="tutorial">Tutorial</button></div>
     <div class="box"><div class="section-title">Formati</div><p class="testo" id="forma"></p></div>
+    <div class="box"><div class="section-title">Memoria</div><p class="testo" id="memo"></p><button type="button" class="btn largo" id="svuota">Svuota la memoria</button></div>
+    <div class="box"><div class="section-title">Lingua</div><div class="due" id="lingua"><button type="button" class="btn" data-l="en" lang="en">English</button><button type="button" class="btn" data-l="it" lang="it">Italiano</button></div></div>
     <div class="box"><div class="section-title">Versione e crediti</div>
         <p class="testo"><b>bald cat</b> <span data-versione></span><br>Coccolato da <b>baldofabioscotti</b></p>
-        <p class="testo"><b>MP3</b>: lamejs, dal progetto LAME (licenza LGPL)</p></div>
+        <p class="testo">MP3: lamejs, dal progetto LAME (licenza LGPL). <a href="js/lib/LICENZA-lamejs.txt" target="_blank" rel="noopener">Licenze</a></p></div>
 </main>
 
 <nav class="barra">
@@ -118,12 +118,12 @@
 <div class="avviso" id="avviso" role="status" hidden></div>
 <input type="file" id="file" hidden accept="audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.aif,.aiff,.aifc,.webm,.mka,.amr,.3gp">
 
-<script src="js/catfx.js?v=1.00.013"></script>
-<script src="js/catcore.js?v=1.00.013"></script>
-<script src="js/catplayer.js?v=1.00.013"></script>
-<script src="js/baldcat.js?v=1.00.013"></script>
-<script src="js/catrec.js?v=1.00.013"></script>
-<script src="js/catmix.js?v=1.00.013"></script>
+<script src="js/catfx.js?v=1.00.015"></script>
+<script src="js/catcore.js?v=1.00.015"></script>
+<script src="js/catplayer.js?v=1.00.015"></script>
+<script src="js/baldcat.js?v=1.00.015"></script>
+<script src="js/catrec.js?v=1.00.015"></script>
+<script src="js/catmix.js?v=1.00.015"></script>
 <script>Cat.inizia();</script>
 </body>
 </html>

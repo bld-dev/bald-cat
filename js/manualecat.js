@@ -17,7 +17,7 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald cat',
-    versione: '1.00.013',
+    versione: '1.00.015',
 
     presentazione: {
         titolo: [`Registra, taglia (cut) e mixa<br>From meows to roars!`, `Record, cut and mix<br>From meows to roars!`],
@@ -45,9 +45,9 @@ window.MANUALE = {
                     [`Tocca <b>Tieni</b>.`, `Tap <b>Trim</b>.`],
                     [`Tocca <b>Salva</b>, scegli il formato e salva la copia.`, `Tap <b>Save</b>, choose the format and save the copy.`]
                 ] },
-                { nome: [`Le schede`, `The tabs`], testo: [`Registra, Modifica e Mixer si aprono dalla barra, in basso in verticale e a sinistra in orizzontale. Il Setup si apre dalla rotella delle impostazioni; toccandola di nuovo si chiude.`, `Record, Edit and Mixer open from the bar, at the bottom in portrait and on the left in landscape. Setup opens from the settings gear; tap it again to close.`] },
+                { nome: [`Le schede`, `The tabs`], testo: [`Registra, Modifica e Mixer si aprono dalla barra, in basso in verticale e a sinistra in orizzontale. In verticale puoi anche scorrere il dito a destra o a sinistra, fuori dalle onde e dai cursori. Il Setup si apre dalla rotella delle impostazioni; toccandola di nuovo si chiude.`, `Record, Edit and Mixer open from the bar, at the bottom in portrait and on the left in landscape. In portrait you can also swipe right or left, away from the waveforms and sliders. Setup opens from the settings gear; tap it again to close.`] },
                 { nome: [`Il lavoro resta`, `Your work stays`], testo: [`Il file aperto, le tracce del Mixer, l'ultima registrazione e i passi da annullare si ritrovano anche dopo aver chiuso l'app. Per averli come file sul dispositivo, però, bisogna salvarli.`, `The open file, the Mixer tracks, the last recording and the undo steps are still there after closing the app. To have them as files on the device, though, you need to save them.`] },
-                { nome: [`Indietro`, `Back`], testo: [`Porta alla scheda di prima. All'ultimo passo chiede conferma prima di chiudere.`, `Takes you to the previous tab. At the last step it asks before closing.`] }
+                { nome: [`Indietro`, `Back`], testo: [`Chiude il Setup, se è aperto. Altrimenti chiede conferma prima di chiudere l'app.`, `Closes Setup, if it is open. Otherwise it asks before closing the app.`] }
             ]
         },
         {
@@ -155,11 +155,11 @@ window.MANUALE = {
         {
             titolo: [`Setup`, `Setup`],
             righe: [
-                { nome: [`Lingua`, `Language`], testo: [`Italiano o inglese. Il lavoro aperto resta.`, `Italian or English. Your open work stays.`] },
-                { nome: [`Tutorial`, `Tutorial`], testo: [`Apre queste pagine.`, `Opens these pages.`] },
-                { nome: [`Memoria`, `Storage`], testo: [`Dice quanto spazio occupa il lavoro in corso. <b>Svuota la memoria</b> elimina il file aperto, le tracce, la registrazione e i passi da annullare, e non si può tornare indietro. I file già salvati non si toccano.`, `Shows how much space your current work takes up. <b>Clear storage</b> deletes the open file, the tracks, the recording and the undo steps, and cannot be undone. Files already saved are not touched.`] },
                 { nome: [`Installa`, `Install`], testo: [`Mette <b>bald cat</b> tra le app del dispositivo. Non compare se l'hai già aperto come app. Su iPhone usa Condividi, poi Aggiungi alla schermata Home.`, `Adds <b>bald cat</b> to the device's apps. It does not appear if you already opened it as an app. On iPhone use Share, then Add to Home Screen.`] },
-                { nome: [`Formati`, `Formats`], testo: [`L'elenco dei formati in cui questo dispositivo può salvare.`, `The list of formats this device can save in.`] }
+                { nome: [`Tutorial`, `Tutorial`], testo: [`Apre queste pagine.`, `Opens these pages.`] },
+                { nome: [`Formati`, `Formats`], testo: [`L'elenco dei formati in cui questo dispositivo può salvare.`, `The list of formats this device can save in.`] },
+                { nome: [`Memoria`, `Storage`], testo: [`Dice quanto spazio occupa il lavoro in corso. <b>Svuota la memoria</b> elimina il file aperto, le tracce, la registrazione e i passi da annullare, e non si può tornare indietro. I file già salvati non si toccano.`, `Shows how much space your current work takes up. <b>Clear storage</b> deletes the open file, the tracks, the recording and the undo steps, and cannot be undone. Files already saved are not touched.`] },
+                { nome: [`Lingua`, `Language`], testo: [`Italiano o inglese. Il lavoro aperto resta.`, `Italian or English. Your open work stays.`] }
             ]
         }
     ]

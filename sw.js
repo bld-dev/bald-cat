@@ -32,6 +32,7 @@ var FILE = [
     'js/catrecworklet.js',
     'js/catworker.js',
     'js/config.js',
+    'js/lib/LICENZA-lamejs.txt',
     'js/lib/lame.min.js',
     'js/manuale.js',
     'js/manualecat.js',
