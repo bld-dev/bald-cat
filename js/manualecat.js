@@ -17,7 +17,7 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald cat',
-    versione: '1.00.012',
+    versione: '1.00.013',
 
     presentazione: {
         titolo: [`Registra, taglia (cut) e mixa<br>From meows to roars!`, `Record, cut and mix<br>From meows to roars!`],
