@@ -2,7 +2,7 @@
     "name": "bald cat",
     "short_name": "bald cat",
     "description": "Registra, taglia, modifica e mixa file audio",
-    "id": "./index.html",
+    "id": "/apps/baldcat/",
     "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",
